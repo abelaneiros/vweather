@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name" tools:ignore="MissingTranslation">你當地的天氣</string>
+    <string name="app_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="enter_city_hint" tools:ignore="MissingTranslation">輸入城市</string>
     <string name="label_current_city" tools:ignore="MissingTranslation">目前城市</string>
     <string name="label_choose_city" tools:ignore="MissingTranslation">選擇城市</string>
@@ -24,7 +24,7 @@
     <string name="subscription_is_wrong" tools:ignore="MissingTranslation">你的 Open-Meteo ApiKey 尚未註冊。</string>
     <string name="share_weather_title" tools:ignore="MissingTranslation">分享天氣</string>
     <string name="share_weather_app_not_found" tools:ignore="MissingTranslation">找不到通訊應用程式</string>
-    <string name="notification_channel_name" tools:ignore="MissingTranslation">你當地的天氣</string>
+    <string name="notification_channel_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="notification_channel_description" tools:ignore="MissingTranslation">你當地的天氣通知</string>
     <string name="graph_temperature_day_label" tools:ignore="MissingTranslation">溫度</string>
     <string name="graph_wind_label" tools:ignore="MissingTranslation">風</string>

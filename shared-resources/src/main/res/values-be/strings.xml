@@ -111,7 +111,7 @@
     <string name="preference_widget_use_geocoder">Выкарыстоўваць геалакацыю для адлюстравання</string>
     <string name="preference_widget_theme_title">Тэма віджэта</string>
     <string name="permission_location_need">Даць дазвол на атрыманне месцазнаходжання</string>
-    <string name="app_name" tools:ignore="MissingTranslation">Ваша мясцовае надвор\'е</string>
+    <string name="app_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="alertDialog_location_permission_title" tools:ignore="MissingTranslation">Налады месцазнаходжання і дазволаў</string>
     <string name="alertDialog_location_permission_message_location_gps_permission" tools:ignore="MissingTranslation">Праграме патрабуецца дазвол на абнаўленне месцазнаходжання па GPS.</string>
     <string name="alertDialog_location_permission_message_location_network_permission" tools:ignore="MissingTranslation">Праграме патрабуецца дазвол на абнаўленне месцазнаходжання праз Wi-Fi і GSM-сеткі.</string>
@@ -181,7 +181,7 @@
 \nВецер: %4$s %5$s
 \nУзыход: %6$s
 \nЗаход: %7$s</string>
-    <string name="notification_channel_name" tools:ignore="MissingTranslation">Ваша мясцовае надвор’е</string>
+    <string name="notification_channel_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="notification_channel_description" tools:ignore="MissingTranslation">Апавяшчэнні пра ваша надвор\'е</string>
     <string name="graph_temperature_day_label" tools:ignore="MissingTranslation">Тэмпература</string>
     <string name="graph_wind_label" tools:ignore="MissingTranslation">Вецер</string>

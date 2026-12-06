@@ -484,7 +484,7 @@
     <string name="graph_wind_label" tools:ignore="MissingTranslation">Vjetar</string>
     <string name="graph_temperature_day_label" tools:ignore="MissingTranslation">Temperatura</string>
     <string name="notification_channel_description" tools:ignore="MissingTranslation">Obavijesti za tvoje lokalno vrijeme</string>
-    <string name="notification_channel_name" tools:ignore="MissingTranslation">Tvoje lokalno vrijeme</string>
+    <string name="notification_channel_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="share_weather_descritpion" tools:ignore="MissingTranslation">Grad: %1$s
 \nTemperatura: %2$s
 \nOpis: %3$s
@@ -520,7 +520,7 @@
     <string name="label_choose_city" tools:ignore="MissingTranslation">Odaberi grad</string>
     <string name="label_current_city" tools:ignore="MissingTranslation">Trenutačni grad</string>
     <string name="enter_city_hint" tools:ignore="MissingTranslation">Upiši grad</string>
-    <string name="app_name" tools:ignore="MissingTranslation">Tvoje lokalno vrijeme</string>
+    <string name="app_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="pref_language_sd" tools:ignore="MissingTranslation">Sindski</string>
     <string name="pref_language_zh_rtw" tools:ignore="MissingTranslation">Kinseski (tradicionalni)</string>
     <string name="pref_language_bg" tools:ignore="MissingTranslation">Bugarski</string>

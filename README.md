@@ -1,16 +1,29 @@
-[![Build Status](https://travis-ci.org/thuryn/your-local-weather.svg?branch=master)](https://travis-ci.org/thuryn/your-local-weather)
-[![Release](https://img.shields.io/github/release/thuryn/your-local-weather.svg)](https://github.com/thuryn/your-local-weather/releases)
-[![License](https://img.shields.io/badge/license-GNU_GPLv3-orange.svg)](https://raw.githubusercontent.com/thuryn/your-local-weather/HEAD/LICENSE)
-<a href="https://hosted.weblate.org/engage/your-local-weather/">
-<img src="https://hosted.weblate.org/widgets/your-local-weather/-/glossary/svg-badge.svg" alt="Translation status" />
-</a>
+[![License](https://img.shields.io/badge/license-GNU_GPLv3-orange.svg)](LICENSE)
 
-# Your Local Weather APP
+# vWeather
 Application displays current weather and location wherever you are.
 
-[<img src="https://cdn6.aptoide.com/includes/themes/2014/images/header/logo.svg" alt="Get it on Aptoide" height="80">](https://your-local-weather.en.aptoide.com)
-[<img src="https://f-droid.org/badge/get-it-on.png" alt="Get it on F-Droid" height="80">](https://f-droid.org/repository/browse/?fdid=org.thosp.yourlocalweather)
-[<img src='https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png' alt='Get it on Google Play' width='210' heigh='80'>](https://play.google.com/store/apps/details?id=org.thosp.yourlocalweather)
+## Fork notice
+vWeather (`aneiros.vweather`) is an Open Source fork of [Your Local Weather](https://github.com/thuryn/your-local-weather) by [thuryn](https://github.com/thuryn),
+itself based on [Good Weather](https://github.com/qqq3/good-weather) by Eugene Kislyakov.
+It is distributed under the same GNU General Public License v3 (see [LICENSE](LICENSE)); all original copyright notices are kept.
+
+Changes compared to Your Local Weather 7.0.0-FOSS:
+* Renamed to vWeather, application id `aneiros.vweather`
+* FOSS only: no Google Play Services, no Wear OS companion app
+* No AppFunctions (Android AI agent integration)
+* Built with Maven instead of Gradle
+* New launcher icon color
+
+## Build
+Requirements: JDK 17+, Maven 3.9+, Android SDK (`ANDROID_HOME`) with `platforms;android-36` and `build-tools;36.0.0`.
+
+```
+make build        # app/target/app-debug.apk and app/target/app-release-unsigned.apk
+make test         # unit tests
+make debug        # build and install the debug APK with adb
+make set-version 8.1.0
+```
 
 ## Description
 Application uses cell network, WIFI and GPS to get your location and show you weather on the place where you are actually.
@@ -37,7 +50,7 @@ Additional features include:
 
 Would you like to help with translation? Follow this link: https://hosted.weblate.org/projects/your-local-weather/strings
 
-## List of contributors of the original app (good-weather)
+## Contributors of the original apps (good-weather, Your Local Weather)
 [qqq3](https://github.com/qqq3) (author of the good-weather app), [berian](https://github.com/beriain), [mahula](https://github.com/mahula), [naofum](https://github.com/naofum), 
 [thuryn](https://github.com/thuryn), [monolifed](https://github.com/monolifed), [marcoM32](https://github.com/marcoM32),
 [Zagur](https://github.com/Zagur)
@@ -60,4 +73,3 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.
 ```
-# Your-Local-Weather APP

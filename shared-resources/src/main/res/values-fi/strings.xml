@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name" tools:ignore="MissingTranslation">Paikallinen sää</string>
+    <string name="app_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="enter_city_hint" tools:ignore="MissingTranslation">Anna kaupunki</string>
     <string name="label_current_city" tools:ignore="MissingTranslation">Nykyinen kaupunki</string>
     <string name="label_choose_city" tools:ignore="MissingTranslation">Valitse kaupunki</string>
@@ -25,7 +25,7 @@
 \nTuuli: %4$s %5$s
 \nAuringonnousu: %6$s
 \nAuringonlasku: %7$s</string>
-    <string name="notification_channel_name" tools:ignore="MissingTranslation">Paikallinen sää</string>
+    <string name="notification_channel_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="graph_temperature_day_label" tools:ignore="MissingTranslation">Lämpötila</string>
     <string name="graph_wind_label" tools:ignore="MissingTranslation">Tuuli</string>
     <string name="graph_rain_label" tools:ignore="MissingTranslation">Sade</string>

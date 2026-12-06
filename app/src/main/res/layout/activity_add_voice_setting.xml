@@ -134,7 +134,7 @@
                         android:text="@string/pref_title_tts_bt_all"
                         android:onClick="onTriggerAllBtDevicesButtonClicked" />
                 </LinearLayout>
-                <org.thosp.yourlocalweather.MultiSelectionTriggerSpinner
+                <aneiros.vweather.MultiSelectionTriggerSpinner
                     android:id="@+id/trigger_bt_when_devices"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -196,7 +196,7 @@
                         android:orientation="vertical"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content">
-                        <org.thosp.yourlocalweather.MultiSelectionSpinner
+                        <aneiros.vweather.MultiSelectionSpinner
                             android:id="@+id/bt_when_devices"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -223,7 +223,7 @@
                             android:text="@string/pref_title_tts_bt_all"
                             android:onClick="onAllLocationsButtonClicked" />
                     </LinearLayout>
-                    <org.thosp.yourlocalweather.MultiSelectionLocationSpinner
+                    <aneiros.vweather.MultiSelectionLocationSpinner
                         android:id="@+id/tts_setting_locations"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"

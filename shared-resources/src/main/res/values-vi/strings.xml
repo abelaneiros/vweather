@@ -28,7 +28,7 @@
 \nGIó: %4$s %5$s
 \nMặt trời mọc: %6$s
 \nMặt trời lặn: %7$s</string>
-    <string name="notification_channel_name" tools:ignore="MissingTranslation">Thời tiết địa phương</string>
+    <string name="notification_channel_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="notification_channel_description" tools:ignore="MissingTranslation">Thông báo thời tiết địa phương</string>
     <string name="graph_temperature_day_label" tools:ignore="MissingTranslation">Nhiệt độ</string>
     <string name="graph_wind_label" tools:ignore="MissingTranslation">Gió</string>

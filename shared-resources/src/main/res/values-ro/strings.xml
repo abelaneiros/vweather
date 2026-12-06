@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name" tools:ignore="MissingTranslation">Vremea locală</string>
+    <string name="app_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="enter_city_hint">Introduceți orașul</string>
     <string name="label_current_city">Oraș Actual</string>
     <string name="label_choose_city">Alege orașul</string>
@@ -426,7 +426,7 @@
     <string name="graph_wind_label" tools:ignore="MissingTranslation">Vânt</string>
     <string name="graph_temperature_day_label" tools:ignore="MissingTranslation">Temperatura</string>
     <string name="notification_channel_description" tools:ignore="MissingTranslation">Notificările meteo locale</string>
-    <string name="notification_channel_name" tools:ignore="MissingTranslation">Vremea locală</string>
+    <string name="notification_channel_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="share_weather_descritpion" tools:ignore="MissingTranslation">Oraș: %1$s
 \nTemperatura: %2$s
 \nDescriere: %3$s

@@ -91,7 +91,7 @@
     <string name="pref_language_default">Язык системы</string>
     <string name="pref_title_language">Язык</string>
     <string name="preference_title_category_display">Отображение</string>
-    <string name="app_name" tools:ignore="MissingTranslation">Твоя местная погода</string>
+    <string name="app_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="alertDialog_location_permission_title" tools:ignore="MissingTranslation">Положение и Настройка Разрешений</string>
     <string name="alertDialog_location_permission_message_location_gps_permission" tools:ignore="MissingTranslation">Приложению требуется разрешения для обновления данных по GPS.</string>
     <string name="alertDialog_location_permission_message_location_network_permission" tools:ignore="MissingTranslation">Приложению требуется разрешения для получения местоположения по сетям Wi-Fi и GSM.</string>
@@ -294,7 +294,7 @@
 \nВетер: %4$s %5$s 
 \nВосход: %6$s 
 \nЗакат: %7$s</string>
-    <string name="notification_channel_name" tools:ignore="MissingTranslation">Твоя местная погода</string>
+    <string name="notification_channel_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="notification_channel_description" tools:ignore="MissingTranslation">Оповещения о текущей погоде</string>
     <string name="graph_temperature_day_label" tools:ignore="MissingTranslation">Температура</string>
     <string name="graph_wind_label" tools:ignore="MissingTranslation">Ветер</string>

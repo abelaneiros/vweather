@@ -111,7 +111,7 @@
     <string name="theme_transparent">Transparent</string>
     <string name="pref_title_theme">Tema</string>
     <string name="permission_location_need">Hauries de donar permisos de localització</string>
-    <string name="app_name" tools:ignore="MissingTranslation">El temps local</string>
+    <string name="app_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="alertDialog_voice_disclaimer_title" tools:ignore="MissingTranslation">Traduccions de text i orientació</string>
     <string name="initial_guide_title_1" tools:ignore="MissingTranslation">Guia de configuració inicial</string>
     <string name="initial_guide_finish" tools:ignore="MissingTranslation">Acabar</string>
@@ -125,7 +125,7 @@
     <string name="graph_wind_label" tools:ignore="MissingTranslation">Vent</string>
     <string name="graph_temperature_day_label" tools:ignore="MissingTranslation">Temperatura</string>
     <string name="notification_channel_description" tools:ignore="MissingTranslation">Notificacions del teu temps local</string>
-    <string name="notification_channel_name" tools:ignore="MissingTranslation">El teu temps local</string>
+    <string name="notification_channel_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="share_weather_descritpion" tools:ignore="MissingTranslation">Ciutat: %1$s
 \nTemperatura: %2$s
 \nDescripció: %3$s

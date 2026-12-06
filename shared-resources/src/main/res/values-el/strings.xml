@@ -98,7 +98,7 @@
     <string name="pref_title_theme">Θέμα</string>
     <string name="widget_weather_icon_description">Εικονίδιο τωρινού καιρού</string>
     <string name="widget_refresh_button">Πλήκτρο ανανέωσης του γραφικού στοιχείου</string>
-    <string name="app_name" tools:ignore="MissingTranslation">Ο τοπικός καιρός</string>
+    <string name="app_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="alertDialog_location_permission_title" tools:ignore="MissingTranslation">Ρυθμίσεις τοποθεσίας και αδειών</string>
     <string name="alertDialog_location_permission_message_location_gps_permission" tools:ignore="MissingTranslation">Η εφαρμογή χρειάζεται άδεια για να ενημερώωει την τοποθεσία μέσω GPS.</string>
     <string name="alertDialog_location_permission_message_location_network_permission" tools:ignore="MissingTranslation">Η εφαρμογή χρειάζεται άδεια για να ενημερώνει την τοποθεσία μέσω Wi-Fi και δικτύων GSM.</string>
@@ -120,7 +120,7 @@
 \nΆνεμοι: %4$s %5$s
 \nΑνατολή: %6$s
 \nΔύση: %7$s</string>
-    <string name="notification_channel_name" tools:ignore="MissingTranslation">Ο τοπικός καιρός</string>
+    <string name="notification_channel_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="notification_channel_description" tools:ignore="MissingTranslation">Οι ειδοποιήσεις του τοπικού καιρού</string>
     <string name="graph_temperature_day_label" tools:ignore="MissingTranslation">Θερμοκρασία</string>
     <string name="graph_wind_label" tools:ignore="MissingTranslation">Άνεμοι</string>

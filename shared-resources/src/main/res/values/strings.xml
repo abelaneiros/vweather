@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name" tools:ignore="MissingTranslation">Your local weather</string>
+    <string name="app_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="enter_city_hint" tools:ignore="MissingTranslation">Enter city</string>
     <string name="label_current_city" tools:ignore="MissingTranslation">Current city</string>
     <string name="label_choose_city" tools:ignore="MissingTranslation">Choose city</string>
@@ -36,8 +36,8 @@
     <string name="share_weather_title" tools:ignore="MissingTranslation">Share weather</string>
     <string name="share_weather_app_not_found" tools:ignore="MissingTranslation">Communication app not found</string>
     <string name="share_weather_descritpion" tools:ignore="MissingTranslation">City: %1$s\nTemperature: %2$s\nDescription: %3$s\nWind: %4$s %5$s\nSunrise: %6$s\nSunset: %7$s</string>
-    <string name="notification_channel_name" tools:ignore="MissingTranslation">Your local weather</string>
-    <string name="notification_channel_description" tools:ignore="MissingTranslation">Your local weather notifications</string>
+    <string name="notification_channel_name" tools:ignore="MissingTranslation">vWeather</string>
+    <string name="notification_channel_description" tools:ignore="MissingTranslation">vWeather notifications</string>
     <string name="graph_temperature_day_label" tools:ignore="MissingTranslation">Temperature</string>
     <string name="graph_wind_label" tools:ignore="MissingTranslation">Wind</string>
     <string name="graph_rain_label" tools:ignore="MissingTranslation">Rain</string>
@@ -116,7 +116,7 @@
     <string name="help_page_5_title" tools:ignore="MissingTranslation">Debug options</string>
     <string name="help_page_5_content" tools:ignore="MissingTranslation">There are options to enable debugging into log file. This option is useful when there is some trouble with application.</string>
     <string name="help_page_6_wearos_title" tools:ignore="MissingTranslation">Smart watch</string>
-    <string name="help_page_6_wearos_general" tools:ignore="MissingTranslation">The application shows the current weather and the forecast for the next few days. To get synchronization to work, both applications must be downloaded from the same source - Google Play (https://play.google.com/store/apps/details?id=org.thosp.yourlocalweather) or Github (https://github.com/thuryn/your-local-weather/releases).</string>
+    <string name="help_page_6_wearos_general" tools:ignore="MissingTranslation">The application shows the current weather and the forecast for the next few days. To get synchronization to work, both applications must be downloaded from the same source - Google Play (https://play.google.com/store/apps/details?id=aneiros.vweather) or Github (https://github.com/thuryn/your-local-weather/releases).</string>
     <string name="help_page_6_wearos_main" tools:ignore="MissingTranslation">The application shows the current weather and the forecast for the next few days. After the application on the mobile phone updates the weather forecast, it also sends the update to the watch.</string>
     <string name="help_page_6_wearos_tile" tools:ignore="MissingTranslation">The application also has a tile that shows the current weather and either the forecast for the current day and tomorrow or the forecast for tomorrow and the day after tomorrow if it is after 8 p.m.</string>
     <string name="help_page_6_wearos_complication" tools:ignore="MissingTranslation">There are two complications available - one shows the temperature, the other shows the temperature with currency. Both complications also show a weather icon that represents the weather forecast for the day (not the current weather). The appearance of the complications also depends on the watch face.</string>
@@ -697,7 +697,7 @@
     <string name="search_location_query" tools:ignore="MissingTranslation">Search</string>
     <string name="search_location_select_title" tools:ignore="MissingTranslation">Select location</string>
     <string name="preference_update_on_resume" tools:ignore="MissingTranslation">Update weather when app opens</string>
-    <string name="startup_welcome_title" tools:ignore="MissingTranslation">Welcome to Your Local Weather</string>
+    <string name="startup_welcome_title" tools:ignore="MissingTranslation">Welcome to vWeather</string>
     <string name="startup_welcome_subtitle" tools:ignore="MissingTranslation">To provide accurate weather forecasts and widgets, please complete the initial setup.</string>
     <string name="startup_btn_location" tools:ignore="MissingTranslation">Grant Location Permission</string>
     <string name="startup_btn_notifications" tools:ignore="MissingTranslation">Allow Notifications</string>

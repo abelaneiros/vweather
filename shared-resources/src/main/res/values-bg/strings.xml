@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name" tools:ignore="MissingTranslation">Твоето местно време</string>
+    <string name="app_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="enter_city_hint" tools:ignore="MissingTranslation">Въведете град</string>
     <string name="label_current_city" tools:ignore="MissingTranslation">Текущ град</string>
     <string name="label_choose_city" tools:ignore="MissingTranslation">Изберете град</string>
@@ -30,7 +30,7 @@
 \nВятър: %4$s %5$s
 \nИзгрев: %6$s
 \nЗалез: %7$s</string>
-    <string name="notification_channel_name" tools:ignore="MissingTranslation">Твоето локално време</string>
+    <string name="notification_channel_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="notification_channel_description" tools:ignore="MissingTranslation">Местно време - известия</string>
     <string name="graph_temperature_day_label" tools:ignore="MissingTranslation">Температура</string>
     <string name="graph_wind_label" tools:ignore="MissingTranslation">Вятър</string>
