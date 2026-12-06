@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.Resources;
+import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
 import android.util.TypedValue;
@@ -14,9 +15,12 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.fragment.app.DialogFragment;
 import androidx.preference.EditTextPreference;
 import androidx.preference.ListPreference;
+import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 
 import org.thosp.yourlocalweather.R;
@@ -28,6 +32,7 @@ import org.thosp.yourlocalweather.utils.ApiKeys;
 import org.thosp.yourlocalweather.utils.AppPreference;
 import org.thosp.yourlocalweather.utils.Constants;
 import org.thosp.yourlocalweather.utils.LanguageUtil;
+import org.thosp.yourlocalweather.utils.SettingsBackupManager;
 import org.thosp.yourlocalweather.utils.WidgetUtils;
 
 import java.security.MessageDigest;
@@ -44,11 +49,46 @@ public class GeneralPreferenceFragment extends PreferenceFragmentCompat implemen
         SharedPreferences.OnSharedPreferenceChangeListener {
 
     private static final String TAG = "GeneralPreferenceFragment";
+    private static final int CURRENT_ITERATIONS = 100000;
+
+    private ActivityResultLauncher<String> exportLauncher;
+    private ActivityResultLauncher<String[]> importLauncher;
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        exportLauncher = registerForActivityResult(
+                new ActivityResultContracts.CreateDocument("application/json"),
+                uri -> {
+                    if (uri != null) {
+                        boolean success = SettingsBackupManager.exportSettings(requireContext(), uri);
+                        Toast.makeText(requireContext(),
+                                success ? R.string.export_settings_success : R.string.export_settings_error,
+                                Toast.LENGTH_LONG).show();
+                    }
+                }
+        );
+
+        importLauncher = registerForActivityResult(
+                new ActivityResultContracts.OpenDocument(),
+                uri -> {
+                    if (uri != null) {
+                        boolean success = SettingsBackupManager.importSettings(requireContext(), uri);
+                        Toast.makeText(requireContext(),
+                                success ? R.string.import_settings_success : R.string.import_settings_error,
+                                Toast.LENGTH_LONG).show();
+                    }
+                }
+        );
+    }
 
     private final String[] SUMMARIES_TO_UPDATE = {
             Constants.KEY_PREF_HIDE_DESCRIPTION,
             Constants.PREF_LANGUAGE,
             Constants.PREF_THEME,
+            Constants.KEY_PREF_START_SCREEN,
+            Constants.KEY_PREF_MAIN_SCREEN_FORECAST,
             Constants.KEY_PREF_WEATHER_ICON_SET,
             Constants.KEY_PREF_OPEN_WEATHER_MAP_API_KEY,
             Constants.KEY_PREF_WEATHER_FORECAST_FEATURES
@@ -60,11 +100,23 @@ public class GeneralPreferenceFragment extends PreferenceFragmentCompat implemen
     }
 
     @Override
+    public boolean onPreferenceTreeClick(Preference preference) {
+        if ("pref_export_settings".equals(preference.getKey())) {
+            exportLauncher.launch("your_local_weather_backup.json");
+            return true;
+        } else if ("pref_import_settings".equals(preference.getKey())) {
+            importLauncher.launch(new String[]{"application/json", "*/*"});
+            return true;
+        }
+        return super.onPreferenceTreeClick(preference);
+    }
+
+    @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = super.onCreateView(inflater, container, savedInstanceState);
         int horizontalMargin = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 2, getResources().getDisplayMetrics());
         int verticalMargin = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 2, getResources().getDisplayMetrics());
-        int topMargin = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 56, getResources().getDisplayMetrics());
+        int topMargin = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 8, getResources().getDisplayMetrics());
 
         if (view != null) {
             view.setPadding(horizontalMargin, topMargin, horizontalMargin, verticalMargin);
@@ -85,9 +137,7 @@ public class GeneralPreferenceFragment extends PreferenceFragmentCompat implemen
         switch (key) {
             case Constants.KEY_PREF_HIDE_DESCRIPTION:
                 if (changing) {
-                    Intent intent = new Intent(Constants.ACTION_FORCED_APPWIDGET_UPDATE);
-                    intent.setPackage(context.getPackageName());
-                    getActivity().sendBroadcast(intent);
+                    org.thosp.yourlocalweather.utils.WidgetUtils.updateWidgets(context);
                 }
                 break;
             case Constants.PREF_LANGUAGE:
@@ -109,6 +159,11 @@ public class GeneralPreferenceFragment extends PreferenceFragmentCompat implemen
                     YourLocalWeather app = (YourLocalWeather) getActivity().getApplication();
                     app.applyTheme(getActivity());
                 }
+                break;
+            case Constants.KEY_PREF_START_SCREEN:
+            case Constants.KEY_PREF_MAIN_SCREEN_FORECAST:
+            case Constants.KEY_PREF_HISTORY_RETENTION:
+                entrySummary(key);
                 break;
             case Constants.KEY_PREF_WEATHER_ICON_SET:
                 entrySummary(key);
@@ -157,8 +212,10 @@ public class GeneralPreferenceFragment extends PreferenceFragmentCompat implemen
             byte[] salt = new byte[16];
             random.nextBytes(salt);
 
-            KeySpec spec = new PBEKeySpec(key.toCharArray(), salt, 65536, 128);
-            SecretKeyFactory factory = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA1");
+            KeySpec spec = new PBEKeySpec(key.toCharArray(), salt,
+                    Build.VERSION.SDK_INT >= Build.VERSION_CODES.O ? CURRENT_ITERATIONS : 65536, 128);
+            SecretKeyFactory factory = SecretKeyFactory.getInstance(
+                    Build.VERSION.SDK_INT >= Build.VERSION_CODES.O ? "PBKDF2WithHmacSHA256" : "PBKDF2WithHmacSHA1");
             byte[] hash = factory.generateSecret(spec).getEncoded();
 
             StringBuffer hexString = new StringBuffer();

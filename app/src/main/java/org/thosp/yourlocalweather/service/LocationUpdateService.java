@@ -28,6 +28,7 @@ import android.os.PersistableBundle;
 import android.os.SystemClock;
 import android.preference.PreferenceManager;
 
+import androidx.core.app.ServiceCompat;
 import androidx.core.content.ContextCompat;
 
 import org.thosp.yourlocalweather.ConnectionDetector;
@@ -36,6 +37,7 @@ import org.thosp.yourlocalweather.YourLocalWeather;
 import org.thosp.yourlocalweather.model.LocationsDbHelper;
 import org.thosp.yourlocalweather.utils.AppPreference;
 import org.thosp.yourlocalweather.utils.Constants;
+import org.thosp.yourlocalweather.utils.LocationServiceDispatcher;
 import org.thosp.yourlocalweather.utils.NotificationUtils;
 import org.thosp.yourlocalweather.utils.PermissionUtil;
 import org.thosp.yourlocalweather.utils.Utils;
@@ -79,19 +81,36 @@ public class LocationUpdateService extends AbstractCommonService implements Proc
     public int onStartCommand(Intent intent, int flags, final int startId) {
         int ret = super.onStartCommand(intent, flags, startId);
         if (intent == null) {
-            return ret;
+            stopSelfResult(startId);
+            return START_NOT_STICKY;
         }
-        if ((ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) &&
-                (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED)) {
-            return ret;
+        // Kontrola oprávnění a AppOps stavu těsně před přechodem do popředí
+        if (!LocationServiceDispatcher.canStartLocationFgsNow(this)) {
+            appendLog(getBaseContext(), TAG, "Skipping FGS start: location permission or eligible state missing");
+            stopSelfResult(startId);
+            return START_NOT_STICKY;
         }
         forceUpdate = false;
         updateSource = null;
         Notification notification = NotificationUtils.getNotificationForActivity(getBaseContext());
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            startForeground(NotificationUtils.NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION);
-        } else {
-            startForeground(NotificationUtils.NOTIFICATION_ID, notification);
+        boolean hasLocationPermission = androidx.core.content.ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED ||
+                androidx.core.content.ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_COARSE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED;
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && hasLocationPermission) {
+                ServiceCompat.startForeground(
+                        this,
+                        NotificationUtils.NOTIFICATION_ID,
+                        notification,
+                        ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
+                );
+            } else {
+                startForeground(NotificationUtils.NOTIFICATION_ID, notification);
+            }
+        } catch (SecurityException e) {
+            // Chybí runtime oprávnění k poloze nebo aplikace není v eligible stavu pro FGS typu location
+            appendLog(getBaseContext(), TAG, "Nelze spustit FGS typu location - chybí oprávnění: ", e);
+            stopSelfResult(startId);
+            return START_NOT_STICKY;
         }
         appendLog(getBaseContext(), TAG, "onStartCommand:intent.getAction():", intent.getAction());
         switch (intent.getAction()) {
@@ -809,6 +828,26 @@ public class LocationUpdateService extends AbstractCommonService implements Proc
         }
     }
 
+    private Location getBestLastKnownLocation() {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED &&
+                ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            return null;
+        }
+        Location bestLocation = null;
+        for (String provider : locationManager.getAllProviders()) {
+            try {
+                Location l = locationManager.getLastKnownLocation(provider);
+                if (l == null) continue;
+                if (bestLocation == null || (l.getAccuracy() > 0 && l.getAccuracy() < bestLocation.getAccuracy())) {
+                    bestLocation = l;
+                }
+            } catch (Exception e) {
+                // ignore
+            }
+        }
+        return bestLocation;
+    }
+
     private void detectLocationByNetAndGPS() {
         appendLog(getBaseContext(), TAG, "detectLocation:lastLocationUpdateTime=", lastLocationUpdateTime);
         if ((lastLocationUpdateTime > 0) && ((System.currentTimeMillis() - (2 * LOCATION_TIMEOUT_IN_MS)) < lastLocationUpdateTime)) {
@@ -827,14 +866,15 @@ public class LocationUpdateService extends AbstractCommonService implements Proc
         if ((ContextCompat.checkSelfPermission(LocationUpdateService.this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) ||
                 (ContextCompat.checkSelfPermission(LocationUpdateService.this, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED)) {
             appendLog(getBaseContext(), TAG, "detectLocation:check GPS enabled");
-            Location lastNetworkLocation = locationManager.getLastKnownLocation(LocationManager.NETWORK_PROVIDER);
-            //Location lastGpsLocation = locationManager.getLastKnownLocation(LocationManager.GPS_PROVIDER);
-            if (lastNetworkLocation != null) {
-                appendLog(getBaseContext(), TAG, "detectLocation:using last network location:", lastNetworkLocation);
+            Location bestLastLocation = getBestLastKnownLocation();
+            if (bestLastLocation != null) {
+                appendLog(getBaseContext(), TAG, "detectLocation:using best last location:", bestLastLocation);
                 locationsDbHelper.updateLocationSource(currentLocation.getId(),
                         getString(R.string.location_weather_update_status_location_from_network) + getString(R.string.location_weather_update_status_location_from_last_location));
-                onLocationChanged(lastNetworkLocation);
-            } else if (AppPreference.isGpsEnabledByPreferences(getBaseContext()) &&
+                onLocationChanged(bestLastLocation);
+                return;
+            }
+            if (AppPreference.isGpsEnabledByPreferences(getBaseContext()) &&
                     (ContextCompat.checkSelfPermission(getBaseContext(), Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED)) {
                 appendLog(getBaseContext(), TAG, "detectLocation:request GPS location");
                 if (Build.VERSION.SDK_INT>=Build.VERSION_CODES.R) {

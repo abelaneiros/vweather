@@ -136,10 +136,16 @@ public class UpdateWeatherService extends AbstractCommonService {
 
         YourLocalWeather.executor.submit(() -> {
             Notification notification = NotificationUtils.getNoWeatherNotification(getBaseContext());
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                startForeground(NotificationUtils.NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION);
-            } else {
-                startForeground(NotificationUtils.NOTIFICATION_ID, notification);
+            boolean hasLocationPermission = androidx.core.content.ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED ||
+                    androidx.core.content.ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_COARSE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED;
+            try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && hasLocationPermission) {
+                    startForeground(NotificationUtils.NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION);
+                } else {
+                    startForeground(NotificationUtils.NOTIFICATION_ID, notification);
+                }
+            } catch (SecurityException e) {
+                appendLog(getBaseContext(), TAG, "Failed to start FGS location service: ", e);
             }
             appendLog(getBaseContext(), TAG, "onStartCommand:", intent);
 
@@ -252,7 +258,12 @@ public class UpdateWeatherService extends AbstractCommonService {
                     lastUpdateTimeInMilis,
                     ", nextAllowedAttemptToUpdateTime=",
                     nextAllowedAttemptToUpdateTime);
-            readyForUpdate = (now > (lastUpdateTimeInMilis + updatePeriodForLocation)) && (now > nextAllowedAttemptToUpdateTime);
+            boolean minIntervalPassed = (weatherRecord == null) || (now >= weatherRecord.getLastUpdatedTime() + MIN_WEATHER_UPDATE_TIME_IN_MS);
+
+            readyForUpdate = minIntervalPassed && (
+                             updateRequest.isForceUpdate() ||
+                             (weatherRecord == null || weatherRecord.getWeather() == null) ||
+                             ((now > (lastUpdateTimeInMilis + updatePeriodForLocation)) && (now > nextAllowedAttemptToUpdateTime)));
         } else {
             readyForUpdate = false;
         }
@@ -365,9 +376,10 @@ public class UpdateWeatherService extends AbstractCommonService {
                                     appendLog(context, TAG, "Current weather type");
                                     JSONObject weatherData = new JSONObject(weatherRaw);
                                     Weather weather = WeatherJSONParser.getWeather(weatherData);
-                                    saveWeatherAndSendResult(context, weather, currentLocation, updateType);
                                     CompleteWeatherForecast completeWeatherForecast = WeatherJSONParser.getWeatherForecast(context, weatherData);
-                                    saveWeatherAndSendResult(context, currentLocation, completeWeatherForecast, WEATHER_FORECAST_TYPE, START_WEATHER_FORECAST_UPDATE);
+                                    saveWeatherForecastToDb(context, currentLocation, completeWeatherForecast, WEATHER_FORECAST_TYPE);
+                                    saveWeatherAndSendResult(context, weather, currentLocation, updateType);
+                                    sendResult(ACTION_WEATHER_UPDATE_OK, context, currentLocation.getId(), START_WEATHER_FORECAST_UPDATE);
                                     broadcastWeatherUpdate(currentLocation, weather, completeWeatherForecast);
                                 } else {
                                     sendResult(ACTION_WEATHER_UPDATE_FAIL, context, currentLocation.getId(), updateType);
@@ -558,7 +570,7 @@ public class UpdateWeatherService extends AbstractCommonService {
         sendResult(ACTION_WEATHER_UPDATE_OK, context, location.getId(), updateType);
     }
 
-    private void saveWeatherAndSendResult(Context context, Location location, CompleteWeatherForecast completeWeatherForecast, int forecastType, int updateType) {
+    private void saveWeatherForecastToDb(Context context, Location location, CompleteWeatherForecast completeWeatherForecast, int forecastType) {
         WeatherForecastDbHelper weatherForecastDbHelper = WeatherForecastDbHelper.getInstance(context);
         long lastUpdate = System.currentTimeMillis();
         appendLog(context,
@@ -577,6 +589,10 @@ public class UpdateWeatherService extends AbstractCommonService {
         appendLog(context,
                 TAG,
                 "Graphs invalidated");
+    }
+
+    private void saveWeatherAndSendResult(Context context, Location location, CompleteWeatherForecast completeWeatherForecast, int forecastType, int updateType) {
+        saveWeatherForecastToDb(context, location, completeWeatherForecast, forecastType);
         sendResult(ACTION_WEATHER_UPDATE_OK, context, location.getId(), updateType);
 
         appendLog(context,
@@ -585,39 +601,19 @@ public class UpdateWeatherService extends AbstractCommonService {
     }
 
     private void sendIntentToForecast(String result) {
-        Intent intent = new Intent(ACTION_FORECAST_UPDATE_RESULT);
-        intent.setPackage(getBaseContext().getPackageName());
         if (result.equals(ACTION_WEATHER_UPDATE_OK)) {
-            intent.putExtra(ACTION_FORECAST_UPDATE_RESULT, ACTION_WEATHER_UPDATE_OK);
+            org.thosp.yourlocalweather.events.AppEventsBus.postForecastWeatherUpdate(ACTION_WEATHER_UPDATE_OK);
         } else if (result.equals(ACTION_WEATHER_UPDATE_FAIL)) {
-            intent.putExtra(ACTION_FORECAST_UPDATE_RESULT, ACTION_WEATHER_UPDATE_FAIL);
+            org.thosp.yourlocalweather.events.AppEventsBus.postForecastWeatherUpdate(ACTION_WEATHER_UPDATE_FAIL);
         }
-        Handler mainHandler = new Handler(Looper.getMainLooper());
-        Runnable myRunnable = new Runnable() {
-            @Override
-            public void run() {
-                sendBroadcast(intent);
-            }
-        };
-        mainHandler.post(myRunnable);
     }
 
     private void sendIntentToGraphs(String result) {
-        Intent intent = new Intent(ACTION_GRAPHS_UPDATE_RESULT);
-        intent.setPackage(getBaseContext().getPackageName());
         if (result.equals(ACTION_WEATHER_UPDATE_OK)) {
-            intent.putExtra(ACTION_GRAPHS_UPDATE_RESULT, ACTION_WEATHER_UPDATE_OK);
+            org.thosp.yourlocalweather.events.AppEventsBus.postGraphsWeatherUpdate(ACTION_WEATHER_UPDATE_OK);
         } else if (result.equals(ACTION_WEATHER_UPDATE_FAIL)) {
-            intent.putExtra(ACTION_GRAPHS_UPDATE_RESULT, ACTION_WEATHER_UPDATE_FAIL);
+            org.thosp.yourlocalweather.events.AppEventsBus.postGraphsWeatherUpdate(ACTION_WEATHER_UPDATE_FAIL);
         }
-        Handler mainHandler = new Handler(Looper.getMainLooper());
-        Runnable myRunnable = new Runnable() {
-            @Override
-            public void run() {
-                sendBroadcast(intent);
-            }
-        };
-        mainHandler.post(myRunnable);
     }
 
     private void resendTheIntentInSeveralSeconds(int seconds) {

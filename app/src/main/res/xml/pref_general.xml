@@ -22,6 +22,20 @@
             android:entries="@array/theme_entries"
             android:entryValues="@array/theme_values"/>
         <ListPreference
+            android:defaultValue="main_screen"
+            android:key="start_screen_pref_key"
+            android:dialogTitle="@string/pref_title_start_screen"
+            android:title="@string/pref_title_start_screen"
+            android:entries="@array/start_screen_entries"
+            android:entryValues="@array/start_screen_values"/>
+        <ListPreference
+            android:defaultValue="none"
+            android:key="main_screen_forecast_pref_key"
+            android:dialogTitle="@string/pref_title_main_screen_forecast"
+            android:title="@string/pref_title_main_screen_forecast"
+            android:entries="@array/main_screen_forecast_entries"
+            android:entryValues="@array/main_screen_forecast_values"/>
+        <ListPreference
             android:defaultValue="weather_icon_set_merlinTheRed"
             android:dialogTitle="@string/preference_weather_icon_set_title"
             android:entries="@array/weather_icon_set_entries"
@@ -52,5 +66,17 @@
         <EditTextPreference
             android:key="open_weather_map_api_key"
             android:title="@string/open_weather_map_api_key" />
+    </PreferenceCategory>
+    <PreferenceCategory
+        android:key="backup_restore_category_pref_key"
+        android:title="@string/preference_title_category_backup_restore">
+        <Preference
+            android:key="pref_export_settings"
+            android:title="@string/pref_title_export_settings"
+            android:summary="@string/pref_summary_export_settings" />
+        <Preference
+            android:key="pref_import_settings"
+            android:title="@string/pref_title_import_settings"
+            android:summary="@string/pref_summary_import_settings" />
     </PreferenceCategory>
 </PreferenceScreen>

@@ -384,10 +384,15 @@ public class Utils {
                                          WeatherForecastDbHelper.WeatherForecastRecord weatherForecastRecord,
                                          Location location) {
         List<Long> lastUpdateTimes = new ArrayList<>();
-        lastUpdateTimes.add((weatherForecastRecord != null)?weatherForecastRecord.getLastUpdatedTime():0);
-        lastUpdateTimes.add((weatherRecord != null)?weatherRecord.getLastUpdatedTime():0);
-        lastUpdateTimes.add((location != null)?location.getLastLocationUpdate():0);
-
+        if (weatherForecastRecord != null && weatherForecastRecord.getLastUpdatedTime() > 0) {
+            lastUpdateTimes.add(weatherForecastRecord.getLastUpdatedTime());
+        }
+        if (weatherRecord != null && weatherRecord.getLastUpdatedTime() > 0) {
+            lastUpdateTimes.add(weatherRecord.getLastUpdatedTime());
+        }
+        if (lastUpdateTimes.isEmpty()) {
+            return (location != null) ? location.getLastLocationUpdate() : 0;
+        }
         return Collections.max(lastUpdateTimes);
     }
 
@@ -487,11 +492,17 @@ public class Utils {
         if ("E".equals(location.getLocationSource())) {
             return context.getString(R.string.subscription_expired);
         }
-        if (!location.isAddressFound()) {
-            return context.getString(R.string.location_not_found);
+        if (location.isAddressFound() && location.getAddress() != null) {
+            String cityAndCountry = getCityAndCountryFromAddress(location.getAddress());
+            if (cityAndCountry != null && !cityAndCountry.trim().isEmpty()) {
+                return cityAndCountry;
+            }
+        }
+        if (location.getLatitude() != 0.0 || location.getLongitude() != 0.0) {
+            return String.format(java.util.Locale.US, "%.2f°, %.2f°", location.getLatitude(), location.getLongitude());
         }
 
-        return getCityAndCountryFromAddress(location.getAddress());
+        return context.getString(R.string.location_not_found);
     }
 
     public static String getWeatherDescription(Context context, Weather weather) {
@@ -513,6 +524,14 @@ public class Utils {
 
     public static boolean isWeatherDescriptionWithSnow(int weatherId) {
         return ((weatherId >= 70) && (weatherId < 80)) || ((weatherId >= 85) && (weatherId < 90));
+    }
+
+    public static boolean isWeatherDescriptionWithThunderstorm(int weatherId) {
+        return (weatherId == 95) || (weatherId == 96) || (weatherId == 99);
+    }
+
+    public static boolean isWeatherDescriptionWithFog(int weatherId) {
+        return (weatherId == 45) || (weatherId == 48);
     }
 
     private static int getWeatherDescriptionResourceId(int weatherId) {

@@ -23,6 +23,7 @@ import org.thosp.yourlocalweather.model.Location;
 import org.thosp.yourlocalweather.model.LocationsDbHelper;
 import org.thosp.yourlocalweather.utils.AppPreference;
 import org.thosp.yourlocalweather.utils.Constants;
+import org.thosp.yourlocalweather.utils.GraphUtils;
 
 import java.util.List;
 
@@ -32,7 +33,9 @@ public class UpdatesPreferenceFragment extends PreferenceFragmentCompat implemen
     private final String[] SUMMARIES_TO_UPDATE = {
             Constants.KEY_PREF_LOCATION_AUTO_UPDATE_PERIOD,
             Constants.KEY_PREF_LOCATION_UPDATE_PERIOD,
-            Constants.KEY_PREF_LOCATION_GEOCODER_SOURCE
+            Constants.KEY_PREF_LOCATION_GEOCODER_SOURCE,
+            Constants.KEY_PREF_UPDATE_ON_RESUME,
+            Constants.KEY_PREF_HISTORY_RETENTION
     };
     private final SensorEventListener sensorListener = new SensorEventListener() {
 
@@ -104,7 +107,7 @@ public class UpdatesPreferenceFragment extends PreferenceFragmentCompat implemen
         View view = super.onCreateView(inflater, container, savedInstanceState);
         int horizontalMargin = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 2, getResources().getDisplayMetrics());
         int verticalMargin = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 2, getResources().getDisplayMetrics());
-        int topMargin = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 56, getResources().getDisplayMetrics());
+        int topMargin = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 8, getResources().getDisplayMetrics());
 
         if (view != null) {
             view.setPadding(horizontalMargin, topMargin, horizontalMargin, verticalMargin);
@@ -114,13 +117,15 @@ public class UpdatesPreferenceFragment extends PreferenceFragmentCompat implemen
 
     private void entrySummary(String key) {
         if (Constants.KEY_PREF_LOCATION_AUTO_UPDATE_NIGHT.equals(key) ||
-                Constants.KEY_PREF_LOCATION_UPDATE_NIGHT.equals(key)) {
+                Constants.KEY_PREF_LOCATION_UPDATE_NIGHT.equals(key) ||
+                Constants.KEY_PREF_UPDATE_ON_RESUME.equals(key)) {
             return;
         }
-        ListPreference preference = (ListPreference) findPreference(key);
-        if (preference == null) {
+        Preference pref = findPreference(key);
+        if (!(pref instanceof ListPreference)) {
             return;
         }
+        ListPreference preference = (ListPreference) pref;
         preference.setSummary(preference.getEntry());
         if (Constants.KEY_PREF_LOCATION_AUTO_UPDATE_PERIOD.equals(key)) {
             if ("0".equals(preference.getValue())) {
@@ -155,6 +160,12 @@ public class UpdatesPreferenceFragment extends PreferenceFragmentCompat implemen
                     Intent intentToStartUpdate = new Intent("org.thosp.yourlocalweather.action.RESTART_ALARM_SERVICE");
                     intentToStartUpdate.setPackage(context.getPackageName());
                     getActivity().startService(intentToStartUpdate);
+                }
+                break;
+            case Constants.KEY_PREF_WIDGET_GRAPH_PAST_DAYS:
+                if (changing) {
+                    GraphUtils.invalidateGraph();
+                    org.thosp.yourlocalweather.utils.WidgetUtils.updateWidgets(context);
                 }
                 break;
             default:

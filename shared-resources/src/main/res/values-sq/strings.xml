@@ -625,4 +625,52 @@
     <string name="wearos_main_activity_missing_connection_info" tools:ignore="MissingTranslation">Instalojeni aplikacionin në telefonin tuaj celular që nga github.com ose “Play store”.</string>
     <string name="wearos_main_activity_not_connected" tools:ignore="MissingTranslation">Telefoni s’është i lidhur me sahatin.</string>
     <string name="wearos_main_activity_checking_connection" tools:ignore="MissingTranslation">Po kontrollohet lidhja me telefonin…</string>
+    <string name="forecast_type_daily" tools:ignore="MissingTranslation">Parashikim i përditshëm (Ditë)</string>
+    <string name="forecast_type_hourly" tools:ignore="MissingTranslation">Parashikim i përorshëm (Orë)</string>
+    <string name="preference_widget_show_controls_summary" tools:ignore="MissingTranslation">(vetëm widget-e të vjetruar)</string>
+    <string name="widget_ext_loc_forecast_graph_name" tools:ignore="MissingTranslation">Parashikim Moti &amp; Grafik</string>
+    <string name="widget_ext_loc_forecast_graph_obsolete_name" tools:ignore="MissingTranslation">Parashikim Moti &amp; Grafik (I vjetruar)</string>
+    <string name="widget_ext_loc_forecast_name" tools:ignore="MissingTranslation">Parashikim Moti &amp; Vendndodhje</string>
+    <string name="widget_ext_loc_forecast_obsolete_name" tools:ignore="MissingTranslation">Parashikim Moti &amp; Vendndodhje (I vjetruar)</string>
+    <string name="widget_ext_loc_graph_name" tools:ignore="MissingTranslation">Grafik Moti &amp; Vendndodhje</string>
+    <string name="widget_ext_loc_graph_obsolete_name" tools:ignore="MissingTranslation">Grafik Moti &amp; Vendndodhje (I vjetruar)</string>
+    <string name="widget_ext_loc_name" tools:ignore="MissingTranslation">Moti Tani &amp; Vendndodhje</string>
+    <string name="widget_ext_loc_obsolete_name" tools:ignore="MissingTranslation">Moti Tani &amp; Vendndodhje (I vjetruar)</string>
+    <string name="widget_weather_forecast_name" tools:ignore="MissingTranslation">Parashikim Moti (1x3)</string>
+    <string name="widget_weather_forecast_obsolete_name" tools:ignore="MissingTranslation">Parashikim Moti (1x3 - I vjetruar)</string>
+    <string name="widget_weather_graph_name" tools:ignore="MissingTranslation">Grafik Moti (1x3)</string>
+    <string name="widget_weather_graph_obsolete_name" tools:ignore="MissingTranslation">Grafik Moti (1x3 - I vjetruar)</string>
+    <string name="widget_less_name" tools:ignore="MissingTranslation">Mot Kompakt (3x1)</string>
+    <string name="widget_less_obsolete_name" tools:ignore="MissingTranslation">Mot Kompakt (3x1 - I vjetruar)</string>
+    <string name="widget_more_name" tools:ignore="MissingTranslation">Hollësi Moti Tani (3x3)</string>
+    <string name="widget_more_obsolete_name" tools:ignore="MissingTranslation">Hollësi Moti Tani (3x3 - I vjetruar)</string>
+    <string name="widget_obsolete_notice" tools:ignore="MissingTranslation">Ky “widget” është i vjetruar. Zëvendësojeni me widget-in e ri Vështrim.</string>
+    <string name="widget_setting_forecast_hours_style" tools:ignore="MissingTranslation">Shfaq motin një herë në orë</string>
+    <string name="preference_title_category_backup_restore" tools:ignore="MissingTranslation">Kopjeruajeni dhe rikthejeni</string>
+    <string name="pref_title_export_settings" tools:ignore="MissingTranslation">Eksportoni rregullime</string>
+    <string name="pref_summary_export_settings" tools:ignore="MissingTranslation">Eksportoni rregullime dhe vendndodhje te një kartelë JSON</string>
+    <string name="pref_title_import_settings" tools:ignore="MissingTranslation">Importoni rregullime</string>
+    <string name="pref_summary_import_settings" tools:ignore="MissingTranslation">Importoni rregullime dhe vendndodhje nga një kartelë JSON</string>
+    <string name="export_settings_success" tools:ignore="MissingTranslation">Rregullimet u eksportuan me sukses</string>
+    <string name="export_settings_error" tools:ignore="MissingTranslation">Gabim në eksportim rregullimesh</string>
+    <string name="import_settings_success" tools:ignore="MissingTranslation">Rregullimet u importuan me sukses</string>
+    <string name="import_settings_error" tools:ignore="MissingTranslation">Gabim në importim rregullimesh</string>
+    <string name="widget_compact_name" tools:ignore="MissingTranslation">Widget Kompakt 1x1</string>
+    <string name="widget_temperature_only_name" tools:ignore="MissingTranslation">Widget Vetëm Temperaturë 1x1</string>
+    <string name="pref_title_start_screen" tools:ignore="MissingTranslation">Skenë parazgjedhje nisjeje</string>
+    <string name="uv_index_label" tools:ignore="MissingTranslation">Tregues UV: %1$.1f</string>
+    <string name="search_location_query" tools:ignore="MissingTranslation">Kërko</string>
+    <string name="search_location_select_title" tools:ignore="MissingTranslation">Përzgjidhni vendndodhje</string>
+    <string name="preference_update_on_resume" tools:ignore="MissingTranslation">Përditëso motin, kur hapet aplikacioni</string>
+    <string name="startup_welcome_title" tools:ignore="MissingTranslation">Mirë se vini te Moti Juaj Vendor</string>
+    <string name="startup_welcome_subtitle" tools:ignore="MissingTranslation">Që të jepen parashikime dhe widget-e të përpiktë moti, ju lutemi, plotësoni ujdisjen fillestare.</string>
+    <string name="startup_btn_location" tools:ignore="MissingTranslation">Akordoni Leje Vendore</string>
+    <string name="startup_btn_notifications" tools:ignore="MissingTranslation">Lejo Njoftime</string>
+    <string name="startup_btn_battery" tools:ignore="MissingTranslation">Rregullime Optimizimi Baterie</string>
+    <string name="startup_btn_finish" tools:ignore="MissingTranslation">Fillojani</string>
+    <string name="startup_location_granted" tools:ignore="MissingTranslation">U akordua leje vendore</string>
+    <string name="startup_notifications_granted" tools:ignore="MissingTranslation">U lejuan njoftime</string>
+    <string name="startup_btn_location_fg" tools:ignore="MissingTranslation">1. Akordoni Leje Vendore</string>
+    <string name="startup_grant_foreground_first" tools:ignore="MissingTranslation">Ju lutemi, akordoni së pari leje</string>
+    <string name="startup_battery_granted" tools:ignore="MissingTranslation">Optimizimi i baterisë u çaktivizua</string>
 </resources>

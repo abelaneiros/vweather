@@ -96,6 +96,9 @@
     <string name="help_page_3_content_notifications" tools:ignore="MissingTranslation">
         <b>Notifications</b>
 \nWhen you selects notifications option, application updates current weather periodically. Current weather is put into notifications area then. You can enable vibration also - application vibrate when updated.</string>
+    <string name="help_page_3_content_notifications_forecast_filter" tools:ignore="MissingTranslation">
+        <b>Forecast condition alerts</b>
+\nWhen <b>Notify only for specific forecast</b> is enabled (and notification presence is not set to <i>Permanent</i>), the application checks the upcoming hourly forecast within the selected <b>Forecast time window</b> and shows a notification only if at least one selected condition (rain, snow, thunderstorm, fog, or strong wind exceeding the configured <b>Wind speed threshold</b>) is expected. To avoid repeated alerts for the same forecast, you can set a <b>Minimum interval between alerts</b> (cooldown) and <b>Quiet hours</b>. Forecast alerts use a separate system notification channel (<i>Forecast alerts</i>), so you can configure sound and importance independently.</string>
     <string name="help_page_3_content_cache_locations" tools:ignore="MissingTranslation">To save network traffic and speed-up location update you can switch <b>Cache locations</b> on. This cache stores geographic coordinates and an address. The application has to call network resolution service regardless of this setting. But the call to Nominatim address resolution takes place just in the case the address is not in cache. When you switch the Cache locations option on, addresses that you\'ve visited, are stored in the application. No information from the cache is sent outside of the application.</string>
     <string name="help_page_3_content_cache_locations_1" tools:ignore="MissingTranslation">Next to the cache location option (checkbox) there is a setting for <b>The age of cached values</b>. Every stored address has a timestamp. When the timestamp is older then value set in The age of cached values, the app calls Nominatim to refresh the record.</string>
     <string name="help_page_3_content_cache_locations_2" tools:ignore="MissingTranslation">You can clear the cache of addresses with the <b>Clear cache</b> button.</string>
@@ -676,4 +679,113 @@
     <string name="wearos_main_activity_missing_connection_info" tools:ignore="MissingTranslation">Install the application on your mobile phone from github.com or Play store.</string>
     <string name="wearos_main_activity_not_connected" tools:ignore="MissingTranslation">The phone is not connected to the watch.</string>
     <string name="wearos_main_activity_checking_connection" tools:ignore="MissingTranslation">Checking connection to phone…</string>
+
+    <string name="preference_title_category_backup_restore" tools:ignore="MissingTranslation">Backup and restore</string>
+    <string name="pref_title_export_settings" tools:ignore="MissingTranslation">Export settings</string>
+    <string name="pref_summary_export_settings" tools:ignore="MissingTranslation">Export settings and locations to a JSON file</string>
+    <string name="pref_title_import_settings" tools:ignore="MissingTranslation">Import settings</string>
+    <string name="pref_summary_import_settings" tools:ignore="MissingTranslation">Import settings and locations from a JSON file</string>
+    <string name="export_settings_success" tools:ignore="MissingTranslation">Settings exported successfully</string>
+    <string name="export_settings_error" tools:ignore="MissingTranslation">Error exporting settings</string>
+    <string name="import_settings_success" tools:ignore="MissingTranslation">Settings imported successfully</string>
+    <string name="import_settings_error" tools:ignore="MissingTranslation">Error importing settings</string>
+
+    <string name="widget_compact_name" tools:ignore="MissingTranslation">Compact 1x1 Widget</string>
+    <string name="widget_temperature_only_name" tools:ignore="MissingTranslation">Temperature Only 1x1 Widget</string>
+    <string name="pref_title_start_screen" tools:ignore="MissingTranslation">Default start screen</string>
+    <string name="uv_index_label" tools:ignore="MissingTranslation">UV Index: %1$.1f</string>
+    <string name="search_location_query" tools:ignore="MissingTranslation">Search</string>
+    <string name="search_location_select_title" tools:ignore="MissingTranslation">Select location</string>
+    <string name="preference_update_on_resume" tools:ignore="MissingTranslation">Update weather when app opens</string>
+    <string name="startup_welcome_title" tools:ignore="MissingTranslation">Welcome to Your Local Weather</string>
+    <string name="startup_welcome_subtitle" tools:ignore="MissingTranslation">To provide accurate weather forecasts and widgets, please complete the initial setup.</string>
+    <string name="startup_btn_location" tools:ignore="MissingTranslation">Grant Location Permission</string>
+    <string name="startup_btn_notifications" tools:ignore="MissingTranslation">Allow Notifications</string>
+    <string name="startup_btn_battery" tools:ignore="MissingTranslation">Battery Optimization Settings</string>
+    <string name="startup_btn_finish" tools:ignore="MissingTranslation">Get Started</string>
+    <string name="startup_location_granted" tools:ignore="MissingTranslation">Location permission granted</string>
+    <string name="startup_notifications_granted" tools:ignore="MissingTranslation">Notifications allowed</string>
+    <string name="startup_btn_location_fg" tools:ignore="MissingTranslation">1. Grant Location Permission</string>
+    <string name="startup_btn_location_bg" tools:ignore="MissingTranslation">2. Grant Background Location Permission</string>
+    <string name="startup_bg_location_granted" tools:ignore="MissingTranslation">Background location granted</string>
+    <string name="startup_grant_foreground_first" tools:ignore="MissingTranslation">Please grant location permission first</string>
+    <string name="startup_battery_granted" tools:ignore="MissingTranslation">Battery optimization disabled</string>
+    <string name="startup_disclaimer_title" tools:ignore="MissingTranslation">Data Source &amp; Background Updates</string>
+    <string name="startup_disclaimer_body" tools:ignore="MissingTranslation">Weather data is provided by Open-Meteo. Background location and battery exemptions enable automatic weather updates on widgets.</string>
+    <string name="pref_title_history_retention" tools:ignore="MissingTranslation">Weather history retention</string>
+    <string name="history_retention_1_day" tools:ignore="MissingTranslation">1 day (default)</string>
+    <string name="history_retention_7_days" tools:ignore="MissingTranslation">1 week</string>
+    <string name="history_retention_30_days" tools:ignore="MissingTranslation">1 month</string>
+    <string name="history_retention_90_days" tools:ignore="MissingTranslation">3 months</string>
+    <string name="history_retention_365_days" tools:ignore="MissingTranslation">1 year</string>
+    <string name="pref_title_widget_graph_past_days" tools:ignore="MissingTranslation">History days in graph widgets</string>
+    <string name="graph_past_days_title" tools:ignore="MissingTranslation">Past days on chart</string>
+    <string name="graph_past_days_0" tools:ignore="MissingTranslation">0 days (Today)</string>
+    <string name="graph_past_days_1" tools:ignore="MissingTranslation">1 day</string>
+    <string name="graph_past_days_2" tools:ignore="MissingTranslation">2 days</string>
+    <string name="graph_past_days_3" tools:ignore="MissingTranslation">3 days</string>
+    <string name="graph_past_days_7" tools:ignore="MissingTranslation">7 days</string>
+    <string name="notification_alert_channel_name" tools:ignore="MissingTranslation">Forecast alerts</string>
+    <string name="notification_alert_channel_description" tools:ignore="MissingTranslation">Notifications triggered by forecast conditions</string>
+    <string name="pref_category_notification_forecast_filter" tools:ignore="MissingTranslation">Forecast condition alerts</string>
+    <string name="pref_title_notification_forecast_condition_enabled" tools:ignore="MissingTranslation">Notify only for specific forecast</string>
+    <string name="pref_summary_notification_forecast_condition_enabled" tools:ignore="MissingTranslation">Show notification only when selected conditions are forecasted</string>
+    <string name="pref_title_notification_forecast_conditions" tools:ignore="MissingTranslation">Weather conditions</string>
+    <string name="pref_summary_notification_forecast_conditions_none" tools:ignore="MissingTranslation">No conditions selected</string>
+    <string name="notification_forecast_condition_rain" tools:ignore="MissingTranslation">Rain / Drizzle</string>
+    <string name="notification_forecast_condition_snow" tools:ignore="MissingTranslation">Snow</string>
+    <string name="notification_forecast_condition_thunderstorm" tools:ignore="MissingTranslation">Thunderstorm</string>
+    <string name="notification_forecast_condition_fog" tools:ignore="MissingTranslation">Fog</string>
+    <string name="notification_forecast_condition_wind" tools:ignore="MissingTranslation">Strong wind</string>
+    <string name="pref_title_notification_forecast_lookahead" tools:ignore="MissingTranslation">Forecast time window</string>
+    <string name="notification_forecast_lookahead_1h" tools:ignore="MissingTranslation">Next 1 hour</string>
+    <string name="notification_forecast_lookahead_3h" tools:ignore="MissingTranslation">Next 3 hours</string>
+    <string name="notification_forecast_lookahead_6h" tools:ignore="MissingTranslation">Next 6 hours</string>
+    <string name="notification_forecast_lookahead_12h" tools:ignore="MissingTranslation">Next 12 hours</string>
+    <string name="notification_forecast_lookahead_24h" tools:ignore="MissingTranslation">Next 24 hours</string>
+    <string name="pref_title_notification_forecast_wind_threshold" tools:ignore="MissingTranslation">Wind speed threshold</string>
+    <string name="pref_title_notification_forecast_cooldown" tools:ignore="MissingTranslation">Minimum interval between alerts</string>
+    <string name="notification_forecast_cooldown_0" tools:ignore="MissingTranslation">No limit</string>
+    <string name="pref_title_notification_forecast_quiet_hours_enabled" tools:ignore="MissingTranslation">Quiet hours</string>
+    <string name="pref_summary_notification_forecast_quiet_hours_enabled" tools:ignore="MissingTranslation">Suppress forecast alerts during selected hours</string>
+    <string name="pref_title_notification_forecast_quiet_hours_start" tools:ignore="MissingTranslation">Quiet hours start</string>
+    <string name="pref_title_notification_forecast_quiet_hours_end" tools:ignore="MissingTranslation">Quiet hours end</string>
+    <string name="notification_forecast_alert_summary" tools:ignore="MissingTranslation">Forecast (%1$s): %2$s</string>
+    <string name="pref_title_main_screen_forecast" tools:ignore="MissingTranslation">Daily forecast on main screen</string>
+    <string name="main_screen_forecast_none" tools:ignore="MissingTranslation">Do not show</string>
+    <string name="main_screen_forecast_above_details" tools:ignore="MissingTranslation">Show above current details</string>
+    <string name="main_screen_forecast_replace_details" tools:ignore="MissingTranslation">Replace current details</string>
+    <!-- Modern UI labels -->
+    <string name="nav_tab_weather" tools:ignore="MissingTranslation">Weather</string>
+    <string name="nav_tab_forecast" tools:ignore="MissingTranslation">Forecast</string>
+    <string name="nav_tab_graphs" tools:ignore="MissingTranslation">Graphs</string>
+    <string name="nav_tab_locations" tools:ignore="MissingTranslation">Locations</string>
+    <string name="nav_tab_more" tools:ignore="MissingTranslation">More</string>
+    <string name="label_uv_index" tools:ignore="MissingTranslation">UV Index</string>
+    <string name="label_daylight" tools:ignore="MissingTranslation">Daylight</string>
+    <string name="label_current_conditions" tools:ignore="MissingTranslation">Current Conditions</string>
+    <string name="label_forecast_preview" tools:ignore="MissingTranslation">Upcoming Forecast</string>
+    <string name="label_see_all" tools:ignore="MissingTranslation">See all</string>
+    <string name="label_active_location" tools:ignore="MissingTranslation">Active</string>
+    <string name="label_add_location" tools:ignore="MissingTranslation">Add location</string>
+    <string name="label_locations_limit" tools:ignore="MissingTranslation">%1$d / %2$d active</string>
+    <string name="label_appearance" tools:ignore="MissingTranslation">Appearance</string>
+    <string name="label_no_forecast_data" tools:ignore="MissingTranslation">Loading forecast data…</string>
+    <string name="label_more_tools_title" tools:ignore="MissingTranslation">Tools &amp; Settings</string>
+    <string name="label_more_subtitle" tools:ignore="MissingTranslation">Configure preferences, watch sync, voice alerts &amp; help</string>
+    <string name="label_delete_location_confirm" tools:ignore="MissingTranslation">Delete this location?</string>
+    <string name="label_tap_to_switch_location" tools:ignore="MissingTranslation">Switch location</string>
+    <string name="label_wearos_subtitle" tools:ignore="MissingTranslation">Watch app, tiles &amp; complications</string>
+    <string name="label_help_subtitle" tools:ignore="MissingTranslation">How updates, widgets, sensors &amp; notifications work</string>
+    <string name="label_settings_subtitle" tools:ignore="MissingTranslation">Units, update periods, notifications, widgets &amp; backup</string>
+    <string name="label_voice_subtitle" tools:ignore="MissingTranslation">Spoken weather updates &amp; Bluetooth triggers</string>
+    <string name="label_about_subtitle" tools:ignore="MissingTranslation">Version, source code &amp; open-source licenses</string>
+    <string name="label_feedback_subtitle" tools:ignore="MissingTranslation">Send feedback or report an issue by email</string>
+    <string name="label_uv_low" tools:ignore="MissingTranslation">Low</string>
+    <string name="label_uv_moderate" tools:ignore="MissingTranslation">Moderate</string>
+    <string name="label_uv_high" tools:ignore="MissingTranslation">High</string>
+    <string name="label_uv_very_high" tools:ignore="MissingTranslation">Very High</string>
+    <string name="label_uv_extreme" tools:ignore="MissingTranslation">Extreme</string>
+    <string name="label_graph_filters" tools:ignore="MissingTranslation">Graph options</string>
+    <string name="label_auto_location_badge" tools:ignore="MissingTranslation">Auto GPS</string>
 </resources>
