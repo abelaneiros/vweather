@@ -72,7 +72,7 @@
     <string name="graph_rain_label" tools:ignore="MissingTranslation">גשם</string>
     <string name="graph_wind_label" tools:ignore="MissingTranslation">רוח</string>
     <string name="notification_channel_description" tools:ignore="MissingTranslation">התראות מזג-אוויר מקומי</string>
-    <string name="notification_channel_name" tools:ignore="MissingTranslation">מזג-אוויר מקומי</string>
+    <string name="notification_channel_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="share_weather_app_not_found" tools:ignore="MissingTranslation">יישום תקשורת לא נמצא</string>
     <string name="share_weather_title" tools:ignore="MissingTranslation">שיתוף מזג-אויר</string>
     <string name="location_not_found" tools:ignore="MissingTranslation">לא נמצא מיקום</string>
@@ -85,7 +85,7 @@
     <string name="alertDialog_mls_service_title" tools:ignore="MissingTranslation">מגבלות שירותי מיקום של מוזילה</string>
     <string name="alertDialog_voice_disclaimer_title" tools:ignore="MissingTranslation">תרגומי מלל והדרכה</string>
     <string name="label_choose_city" tools:ignore="MissingTranslation">בחירת עיר</string>
-    <string name="app_name" tools:ignore="MissingTranslation">מזג האוויר המקומי שלכם</string>
+    <string name="app_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="enter_city_hint" tools:ignore="MissingTranslation">הזנת עיר</string>
     <string name="tts_say_wind_direction_north_west" tools:ignore="MissingTranslation">צפון-מערבית</string>
     <string name="tts_say_wind_direction_west" tools:ignore="MissingTranslation">מערבית</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name" tools:ignore="MissingTranslation">உங்கள் உள்ளக வானிலை</string>
+    <string name="app_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="enter_city_hint" tools:ignore="MissingTranslation">நகரத்தை உள்ளிடவும்</string>
     <string name="label_current_city" tools:ignore="MissingTranslation">தற்போதைய நகரம்</string>
     <string name="label_choose_city" tools:ignore="MissingTranslation">நகரத்தைத் தேர்வுசெய்க</string>
@@ -262,7 +262,7 @@
     <string name="load_progress" tools:ignore="MissingTranslation">ஏற்றுகிறது…</string>
     <string name="location_not_found" tools:ignore="MissingTranslation">இடம் கிடைக்கவில்லை</string>
     <string name="share_weather_app_not_found" tools:ignore="MissingTranslation">தொடர்பு பயன்பாடு கிடைக்கவில்லை</string>
-    <string name="notification_channel_name" tools:ignore="MissingTranslation">உங்கள் உள்ளக வானிலை</string>
+    <string name="notification_channel_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="graph_wind_label" tools:ignore="MissingTranslation">காற்று</string>
     <string name="graph_rain_label" tools:ignore="MissingTranslation">மழை</string>
     <string name="graph_snow_label" tools:ignore="MissingTranslation">பனி</string>

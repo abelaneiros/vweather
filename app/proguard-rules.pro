@@ -54,7 +54,7 @@
 -dontwarn java.beans.PropertyDescriptor
 
 # Keep all fragments in settings package as they are instantiated via reflection
--keep class org.thosp.yourlocalweather.settings.fragments.** { *; }
+-keep class aneiros.vweather.settings.fragments.** { *; }
 
 # Keep all fragments used in the app
 -keep public class * extends androidx.fragment.app.Fragment

@@ -112,7 +112,7 @@
     <string name="permission_available_location">Permessi per la geolocalizzazione concessi</string>
     <string name="permission_location_need">È necessario concedere le autorizzazioni di geolocalizzazione</string>
     <!-- Dialog strings -->
-    <string name="app_name" tools:ignore="MissingTranslation">Meteo locale</string>
+    <string name="app_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="alertDialog_location_permission_title" tools:ignore="MissingTranslation">Impostazioni posizione e permessi</string>
     <string name="alertDialog_location_permission_message_location_gps_permission" tools:ignore="MissingTranslation">L\'applicazione necessita dell\'autorizzazione per aggiornare la posizione tramite GPS.</string>
     <string name="alertDialog_location_permission_message_location_network_permission" tools:ignore="MissingTranslation">L\'applicazione necessita dell\'autorizzazione per aggiornare la posizione tramite reti Wi-Fi e GSM.</string>
@@ -284,7 +284,7 @@
     <string name="alertDialog_voice_disclaimer_message" tools:ignore="MissingTranslation">"Questa app dispone di una guida vocale grazie alle traduzioni e ai comandi vocali forniti da volontari su https://hosted.weblate.org/projects/your-local-weather. Lo sviluppatore dell\'app non può garantire che essi siano corretti - usando l\'app dichiari di accettare. Per usare la guida vocale devi avere un motore TTS (Text-To-Speech) installato e impostare l\'uscita vocale dalle impostazioni dell\'applicazione, dove puoi impostare i tuoi comandi vocali. "</string>
     <string name="alertDialog_voice_disclaimer_title" tools:ignore="MissingTranslation">Traduzioni di testo e direzione vocale</string>
     <string name="help_page_3_content_hide_description" tools:ignore="MissingTranslation"> &lt;b xmlns:tools=\"http://schemas.android.com/tools\"&gt;Nascondi descrizione meteo&lt;/b&gt; - la descrizione del meteo corrente è nascosta. Puoi visualizzare il meteo corrente solo cambiando icona.<b>Hide weather description</b> - the description of current weather is hidden. You can only see current weather by the changing icon.</string>
-    <string name="notification_channel_name" tools:ignore="MissingTranslation">Il tuo meteo locale</string>
+    <string name="notification_channel_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="share_weather_app_not_found" tools:ignore="MissingTranslation">App di comunicazione non trovata</string>
     <string name="alertDialog_android_10_permissions_message" tools:ignore="MissingTranslation">A partire da Android 10, è necessario un accesso granulare alla posizione per ottenere le informazioni sullo stato di connessione della rete GSM/LTE. Fornisci i permessi per ottenere la posizione anche in background (se vuoi avere la tua posizione sempre aggiornata).</string>
     <string name="alertDialog_android_10_permissions_title" tools:ignore="MissingTranslation">Cambiamenti nei permessi in Android 10</string>

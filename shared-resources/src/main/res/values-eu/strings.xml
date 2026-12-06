@@ -111,7 +111,7 @@
     <string name="theme_transparent">Gardena</string>
     <string name="pref_title_theme">Gaia</string>
     <string name="permission_location_need">Eman kokapen baimenak</string>
-    <string name="app_name" tools:ignore="MissingTranslation">Bertako eguraldia</string>
+    <string name="app_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="alertDialog_location_permission_title" tools:ignore="MissingTranslation">Kokaleku eta baimenen ezarpenak</string>
     <string name="alertDialog_location_permission_message_location_gps_permission" tools:ignore="MissingTranslation">Aplikazioak GPS bidez kokalekua eguneratzeko baimena behar du.</string>
     <string name="alertDialog_location_permission_message_location_network_permission" tools:ignore="MissingTranslation">Aplikazioak Wi-Fi eta GSM sareen bidez kokalekua eguneratzeko baimena behar du.</string>

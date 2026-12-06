@@ -150,7 +150,7 @@
     <string name="log_file_168_label" tools:ignore="MissingTranslation">en uge</string>
     <string name="log_file_720_label" tools:ignore="MissingTranslation">en måned</string>
     <string name="preference_weather_icon_set_title" tools:ignore="MissingTranslation">Ikonsæt</string>
-    <string name="app_name" tools:ignore="MissingTranslation">Lokalt vejr</string>
+    <string name="app_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="alertDialog_location_permission_title" tools:ignore="MissingTranslation">Placering og tilladelse opsætning</string>
     <string name="alertDialog_location_permission_positiveButton_settings" tools:ignore="MissingTranslation">Enheds opsætning</string>
     <string name="location_not_found" tools:ignore="MissingTranslation">Placering ikke fundet</string>

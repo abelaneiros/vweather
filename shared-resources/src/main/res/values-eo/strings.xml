@@ -6,8 +6,8 @@
     <string name="alertDialog_battery_optimization_cancel" tools:ignore="MissingTranslation">Nuligi</string>
     <string name="alertDialog_location_permission_negativeButton" tools:ignore="MissingTranslation">Nuligi</string>
     <string name="load_progress" tools:ignore="MissingTranslation">Ŝargante…</string>
-    <string name="app_name" tools:ignore="MissingTranslation">Via loka vetero</string>
-    <string name="notification_channel_name" tools:ignore="MissingTranslation">Via loka vetero</string>
+    <string name="app_name" tools:ignore="MissingTranslation">vWeather</string>
+    <string name="notification_channel_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="location_not_found" tools:ignore="MissingTranslation">Loko ne troviĝis</string>
     <string name="alertDialog_location_permission_positiveButton_settings" tools:ignore="MissingTranslation">Aparataj agordoj</string>
     <string name="graph_temperature_day_label" tools:ignore="MissingTranslation">Temperaturo</string>

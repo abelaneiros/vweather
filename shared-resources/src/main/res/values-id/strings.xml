@@ -47,8 +47,8 @@
     <string name="help_page_1_title" tools:ignore="MissingTranslation">Apl utama</string>
     <string name="help_page_2_title" tools:ignore="MissingTranslation">Widget</string>
     <string name="help_page_3_content" tools:ignore="MissingTranslation">Opsi ini memiliki pengaruh pada seluruh aplikasi.</string>
-    <string name="app_name" tools:ignore="MissingTranslation">Cuaca di tempat anda</string>
-    <string name="notification_channel_description" tools:ignore="MissingTranslation">Notifikasi Your local weather</string>
+    <string name="app_name" tools:ignore="MissingTranslation">vWeather</string>
+    <string name="notification_channel_description" tools:ignore="MissingTranslation">Notifikasi vWeather</string>
     <string name="help_page_3_content_location_address_source" tools:ignore="MissingTranslation"> <b> Lokasi dan sumber alamat</b>\n\nAnda dapat memilih dari mana aplikasi mendapatkan lokasi dan alamat.</string>
     <string name="title_activity_search" tools:ignore="MissingTranslation">Cari Lokasi</string>
     <string name="label_activity_main" tools:ignore="MissingTranslation">Cuaca Saat ini</string>
@@ -122,7 +122,7 @@
     <string name="help_page_1_content_3" tools:ignore="MissingTranslation">Layar ketiga berisi ramalan cuaca berupa grafik.</string>
     <string name="help_page_1_content_2" tools:ignore="MissingTranslation">Anda dapat menemukan ramalan cuaca di layar berikutnya (pilih layar berikutnya di menu atau geser dari kiri ke kanan). Ramalan cuaca diperbarui dengan tombol perbarui atau saat Anda masuk ke layar (tetapi tidak lebih dari satu pembaruan per jam).</string>
     <string name="initial_guide_title_9" tools:ignore="MissingTranslation">Selamat</string>
-    <string name="notification_channel_name" tools:ignore="MissingTranslation">Cuaca lokal Anda</string>
+    <string name="notification_channel_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="share_weather_app_not_found" tools:ignore="MissingTranslation">Aplikasi komunikasi tidak ditemukan</string>
     <string name="alertDialog_android_10_permissions_title" tools:ignore="MissingTranslation">Perubahan izin Android 10</string>
     <string name="alertDialog_mls_service_title" tools:ignore="MissingTranslation">Batasan layanan lokasi Mozilla</string>
@@ -578,7 +578,7 @@
     <string name="weather_condition_description_622" tools:ignore="MissingTranslation">hujan salju lebat</string>
     <string name="weather_condition_description_701" tools:ignore="MissingTranslation">kabut tipis</string>
     <string name="help_page_6_wearos_title" tools:ignore="MissingTranslation">Jam tangan pintar</string>
-    <string name="help_page_6_wearos_general" tools:ignore="MissingTranslation">Aplikasi ini menampilkan cuaca terkini dan prakiraan untuk beberapa hari ke depan. Agar sinkronisasi dapat berfungsi, kedua aplikasi harus diunduh dari sumber yang sama - Google Play (https://play.google.com/store/apps/details?id=org.thosp.yourlocalweather) atau Github (https://github.com/thuryn/your-local-weather/releases).</string>
+    <string name="help_page_6_wearos_general" tools:ignore="MissingTranslation">Aplikasi ini menampilkan cuaca terkini dan prakiraan untuk beberapa hari ke depan. Agar sinkronisasi dapat berfungsi, kedua aplikasi harus diunduh dari sumber yang sama - Google Play (https://play.google.com/store/apps/details?id=aneiros.vweather) atau Github (https://github.com/thuryn/your-local-weather/releases).</string>
     <string name="help_page_6_wearos_main" tools:ignore="MissingTranslation">Aplikasi ini menampilkan cuaca terkini dan prakiraan untuk beberapa hari ke depan. Setelah aplikasi di ponsel memperbarui prakiraan cuaca, aplikasi juga mengirimkan pembaruan tersebut ke jam tangan.</string>
     <string name="help_page_6_wearos_tile" tools:ignore="MissingTranslation">Aplikasi ini juga memiliki tile yang menampilkan cuaca terkini dan prakiraan untuk hari ini dan besok, atau prakiraan untuk besok dan lusa jika sudah lewat pukul 20.00.</string>
     <string name="help_page_6_wearos_complication" tools:ignore="MissingTranslation">Tersedia dua komplikasi - satu menampilkan suhu, yang lain menampilkan suhu dengan mata uang. Kedua komplikasi juga menampilkan ikon cuaca yang mewakili prakiraan cuaca untuk hari tersebut (bukan cuaca terkini). Tampilan komplikasi juga bergantung pada tampilan jam.</string>

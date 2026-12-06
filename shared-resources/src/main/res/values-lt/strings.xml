@@ -19,7 +19,7 @@
     <string name="alertDialog_battery_optimization_message" tools:ignore="MissingTranslation">Programėlė paprašys išjungti baterijos optimizavimą, kad fone būtų galima atnaujinti buvimo vietą, orus arba sekti buvimo vietą pagal akselerometrą.</string>
     <string name="alertDialog_battery_optimization_title" tools:ignore="MissingTranslation">Baterijos optimizacija</string>
     <string name="alertDialog_android_10_permissions_message" tools:ignore="MissingTranslation">Nuo „Android 10“, norint gauti informacijos apie naudojamą GSM/LTE tinklą, reikia tikslios prieigos prie buvimo vietos. Suteikite leidimą parsisiųsti buvimo vietą ir fone (jei visą laiką norite sužinoti savo buvimo vietą).</string>
-    <string name="app_name" tools:ignore="MissingTranslation">Vietiniai orai</string>
+    <string name="app_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="alertDialog_mls_service_title" tools:ignore="MissingTranslation">„Mozilla“ vietos nustatymo paslaugos apribojimai</string>
     <string name="alertDialog_android_10_permissions_title" tools:ignore="MissingTranslation">„Android 10“ leidimų pakeitimai</string>
     <string name="alertDialog_mls_service_message" tools:ignore="MissingTranslation">Prieiga prie „Mozilla“ vietos nustatymo paslaugos baigėsi nuo 1.3.2020 m. Programėlė priversta naudoti „Andorid“ sistemą buvimo vietos koordinatėms nustatyti. Adresą vis dar išsprendžia „Nominatim“. Naudodamiesi programėle į tai atsižvelkite.</string>
@@ -275,7 +275,7 @@
     <string name="initial_guide_title_3" tools:ignore="MissingTranslation">Vietos šaltinio pasirinkimas</string>
     <string name="initial_guide_title_2" tools:ignore="MissingTranslation">Vietos nustatymo atnaujinimo pasirinkimas</string>
     <string name="notification_channel_description" tools:ignore="MissingTranslation">Vietos orų pranešimai</string>
-    <string name="notification_channel_name" tools:ignore="MissingTranslation">Vietiniai orai</string>
+    <string name="notification_channel_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="share_weather_app_not_found" tools:ignore="MissingTranslation">Nerasta komunikacijos programėlė</string>
     <string name="weather_condition_description_232" tools:ignore="MissingTranslation">perkūnija su sunkia dulksna</string>
     <string name="weather_condition_description_221" tools:ignore="MissingTranslation">netolygi perkūnija</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name" tools:ignore="MissingTranslation">Ditt lokala väder</string>
+    <string name="app_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="enter_city_hint" tools:ignore="MissingTranslation">Ange stad</string>
     <string name="label_current_city" tools:ignore="MissingTranslation">Aktuell stad</string>
     <string name="label_choose_city" tools:ignore="MissingTranslation">Välj stad</string>
@@ -147,7 +147,7 @@
     <string name="share_weather_title" tools:ignore="MissingTranslation">Dela väder</string>
     <string name="share_weather_app_not_found" tools:ignore="MissingTranslation">Kommunikationsapp hittades inte</string>
     <string name="share_weather_descritpion" tools:ignore="MissingTranslation">Stad: %1$s\nTemperatur: %2$s\nBeskrivning: %3$s\nVind: %4$s %5$s\nSoluppgång: %6$s\nSolnedgång: %7$s</string>
-    <string name="notification_channel_name" tools:ignore="MissingTranslation">Ditt lokala väder</string>
+    <string name="notification_channel_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="notification_channel_description" tools:ignore="MissingTranslation">Aviseringar från Ditt lokala väder</string>
     <string name="graph_temperature_day_label" tools:ignore="MissingTranslation">Temperatur</string>
     <string name="graph_wind_label" tools:ignore="MissingTranslation">Vind</string>
@@ -325,7 +325,7 @@
     <string name="help_page_4_content_wake_up_strategy" tools:ignore="MissingTranslation"><b>Väckningsstrategi</b> används för att kringgå brister i tillverkarnas implementeringar av Androids tjänster. Platsen bör uppdateras korrekt med alternativet <i>Ingen väckning</i>. \nOm det inte fungerar kan du prova <i>Väck endast processorn</i> för att läsa av mobil- och Wi-Fi-nätverkens status. \nSom sista utväg kan du välja <i>Väck med skärmen påslagen</i>. Då tänds skärmen i flera sekunder medan platsen uppdateras.</string>
     <string name="help_page_4_content_display_update_summary" tools:ignore="MissingTranslation">När platsen och det aktuella vädret uppdateras visas uppdateringens status bredvid uppdateringstiden i widgeten. Med alternativet <b>Uppdateringssammanfattning</b> kan du välja vad som ska visas. Det mest detaljerade alternativet förklaras nedan:</string>
     <string name="help_page_6_wearos_title" tools:ignore="MissingTranslation">Smartklocka</string>
-    <string name="help_page_6_wearos_general" tools:ignore="MissingTranslation">Appen visar aktuellt väder och prognosen för de närmaste dagarna. För att synkroniseringen ska fungera måste båda apparna hämtas från samma källa: Google Play (https://play.google.com/store/apps/details?id=org.thosp.yourlocalweather) eller GitHub (https://github.com/thuryn/your-local-weather/releases).</string>
+    <string name="help_page_6_wearos_general" tools:ignore="MissingTranslation">Appen visar aktuellt väder och prognosen för de närmaste dagarna. För att synkroniseringen ska fungera måste båda apparna hämtas från samma källa: Google Play (https://play.google.com/store/apps/details?id=aneiros.vweather) eller GitHub (https://github.com/thuryn/your-local-weather/releases).</string>
     <string name="help_page_6_wearos_main" tools:ignore="MissingTranslation">Appen visar aktuellt väder och prognosen för de närmaste dagarna. När appen på mobiltelefonen har uppdaterat väderprognosen skickar den också uppdateringen till klockan.</string>
     <string name="help_page_6_wearos_tile" tools:ignore="MissingTranslation">Appen har också en ruta som visar aktuellt väder och prognosen för idag och imorgon. Efter klockan 20 visas i stället prognosen för imorgon och i övermorgon.</string>
     <string name="help_page_6_wearos_complication" tools:ignore="MissingTranslation">Det finns två komplikationer att välja mellan: en visar temperaturen utan enhet och den andra visar temperaturen med enhet. Båda visar även en väderikon som representerar dagens väderprognos, inte det aktuella vädret. Komplikationernas utseende beror också på urtavlan.</string>

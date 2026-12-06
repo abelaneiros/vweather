@@ -31,7 +31,7 @@
     <string name="graph_rain_label" tools:ignore="MissingTranslation">बारिश</string>
     <string name="nav_menu_graphs" tools:ignore="MissingTranslation">रेखांकन</string>
     <string name="nav_feedback" tools:ignore="MissingTranslation">प्रतिक्रिया</string>
-    <string name="app_name" tools:ignore="MissingTranslation">आपका स्थानीय मौसम</string>
+    <string name="app_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="enter_city_hint" tools:ignore="MissingTranslation">शहर दर्ज करें</string>
     <string name="label_current_city" tools:ignore="MissingTranslation">वर्तमान शहर</string>
     <string name="label_choose_city" tools:ignore="MissingTranslation">शहर चुनें</string>
@@ -337,7 +337,7 @@
     <string name="subscription_is_wrong" tools:ignore="MissingTranslation">आपकी Open-Meteo ApiKey पंजीकृत नहीं है।</string>
     <string name="share_weather_title" tools:ignore="MissingTranslation">मौसम साझा करें</string>
     <string name="share_weather_app_not_found" tools:ignore="MissingTranslation">संचार ऐप नहीं मिला</string>
-    <string name="notification_channel_name" tools:ignore="MissingTranslation">आपका स्थानीय मौसम</string>
+    <string name="notification_channel_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="notification_channel_description" tools:ignore="MissingTranslation">आपकी स्थानीय मौसम सूचनाएं</string>
     <string name="snackbar_add_location_disabled" tools:ignore="MissingTranslation">इस समय आपको %1$d से अधिक स्थान रखने की अनुमति नहीं है।</string>
     <string name="initial_guide_close" tools:ignore="MissingTranslation">बंद करे</string>

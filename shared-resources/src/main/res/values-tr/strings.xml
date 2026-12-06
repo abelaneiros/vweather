@@ -113,7 +113,7 @@
     <string name="permission_available_location">Konum İzni verildi</string>
     <string name="permission_location_need">Konum İzni Ver</string>
     <!-- Dialog strings -->
-    <string name="app_name" tools:ignore="MissingTranslation">Yerel hava durumu</string>
+    <string name="app_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="alertDialog_location_permission_title" tools:ignore="MissingTranslation">Konum ve İzin Ayarları</string>
     <string name="alertDialog_location_permission_message_location_gps_permission" tools:ignore="MissingTranslation">Uygulamanın GPS ile konumu güncellemesi için izin gerekiyor.</string>
     <string name="alertDialog_location_permission_message_location_network_permission" tools:ignore="MissingTranslation">Uygulamanın konumu Wi-Fi ve GSM ağlarıyla güncellemesi için izin gerekiyor.</string>
@@ -315,7 +315,7 @@
 \nRüzgâr: %4$s %5$s
 \nGün Doğumu: %6$s
 \nGün Batımı: %7$s</string>
-    <string name="notification_channel_name" tools:ignore="MissingTranslation">Yerel hava durumu</string>
+    <string name="notification_channel_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="notification_channel_description" tools:ignore="MissingTranslation">Yerel hava durumu bildirimleriniz</string>
     <string name="graph_temperature_day_label" tools:ignore="MissingTranslation">Sıcaklık</string>
     <string name="graph_wind_label" tools:ignore="MissingTranslation">Rüzgar</string>

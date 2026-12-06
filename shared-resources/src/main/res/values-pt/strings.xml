@@ -481,7 +481,7 @@
     <string name="graph_wind_label" tools:ignore="MissingTranslation">Vento</string>
     <string name="graph_temperature_day_label" tools:ignore="MissingTranslation">Temperatura</string>
     <string name="notification_channel_description" tools:ignore="MissingTranslation">Notificações da Previsão do tempo aqui</string>
-    <string name="notification_channel_name" tools:ignore="MissingTranslation">Previsão do tempo aqui</string>
+    <string name="notification_channel_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="share_weather_descritpion" tools:ignore="MissingTranslation">Cidade: %1$s 
 \nTemperatura: %2$s 
 \nDescrição: %3$s 
@@ -554,7 +554,7 @@
     <string name="label_choose_city" tools:ignore="MissingTranslation">Escolha a cidade</string>
     <string name="label_current_city" tools:ignore="MissingTranslation">Cidade atual</string>
     <string name="enter_city_hint" tools:ignore="MissingTranslation">Introduza a cidade</string>
-    <string name="app_name" tools:ignore="MissingTranslation">O seu clima local</string>
+    <string name="app_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="alertDialog_android_10_permissions_message" tools:ignore="MissingTranslation">A partir do Android 10, é necessário ter um acesso de localização bem definido para obter informações sobre a rede GSM/LTE conectada. Conceda permissão para também buscar a localização em segundo plano (se quiser a sua localização o tempo todo).</string>
     <string name="alertDialog_android_10_permissions_title" tools:ignore="MissingTranslation">Alterações de permissão do Android 10</string>
     <string name="temperature_unit_kelvin" tools:ignore="MissingTranslation">K</string>

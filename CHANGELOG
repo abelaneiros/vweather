@@ -1,3 +1,10 @@
+8.0.0
+Forked as vWeather (aneiros.vweather), an Open Source project based on Your Local Weather (GPLv3).
+New launcher icon color (#3D7F57).
+Build migrated from Gradle to Maven.
+FOSS only: removed the Wear OS companion app and the Google Play flavor.
+Removed AppFunctions (Android AI agent integration).
+
 7.0.0
 Complete visual redesign of the main app in Jetpack Compose and Material 3.
 Unified bottom navigation bar (Weather, Forecast, Graphs, Locations, More).

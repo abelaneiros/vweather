@@ -21,11 +21,11 @@
     </Preference>
     <Preference
         android:key="about_f_droid_pref_key"
-        android:summary="https://f-droid.org/app/org.thosp.yourlocalweather"
+        android:summary="https://f-droid.org/app/aneiros.vweather"
         android:title="@string/about_f_droid_pref_title"/>
     <Preference
         android:key="about_google_play_pref_key"
-        android:summary="https://play.google.com/store/apps/details?id=org.thosp.yourlocalweather"
+        android:summary="https://play.google.com/store/apps/details?id=aneiros.vweather"
         android:title="@string/about_google_play_pref_title"/>
     <Preference
         android:key="about_open_source_licenses_pref_key"

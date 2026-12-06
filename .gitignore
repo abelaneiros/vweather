@@ -22,3 +22,6 @@ app/play/release/
 *.apk
 /wearos/release/yourlocalweather-wearos-release.aab
 /wearos/release/*
+
+# Maven files
+target/

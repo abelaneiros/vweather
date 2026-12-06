@@ -164,7 +164,7 @@
     <string name="pref_language_ar" tools:ignore="MissingTranslation">العَرَبِيَّة‎（阿拉伯语）</string>
     <string name="location_geocoder_title" tools:ignore="MissingTranslation">位置及地址来源</string>
     <string name="location_geocoder_system" tools:ignore="MissingTranslation">系统</string>
-    <string name="app_name" tools:ignore="MissingTranslation">天气</string>
+    <string name="app_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="subscription_expired" tools:ignore="MissingTranslation">访问权限已过期。请升级应用。</string>
     <string name="subscription_is_wrong" tools:ignore="MissingTranslation">您的 Open-Meteo ApiKey 未注册。</string>
     <string name="initial_guide_paragraph_3" tools:ignore="MissingTranslation">您可以选择定位方法 - <i>系统</i> 选项使用 Google 服务通过网络（蜂窝网络和 Wi-Fi）获取位置。<i>本地 MLS 和 Nominatim</i> 选项使用 Mozilla 位置服务获取位置坐标并使用 Nominatim 服务获取地址名称。第二个选项需要电话呼叫权限以获取有关蜂窝网络的信息。已预选为首选项。</string>
@@ -322,7 +322,7 @@
 \n风：%4$s %5$s
 \n日出：%6$s
 \n日落：%7$s</string>
-    <string name="notification_channel_name" tools:ignore="MissingTranslation">当地天气</string>
+    <string name="notification_channel_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="notification_channel_description" tools:ignore="MissingTranslation">当地天气通知</string>
     <string name="graph_wind_label" tools:ignore="MissingTranslation">风速</string>
     <string name="graph_rain_label" tools:ignore="MissingTranslation">降雨</string>

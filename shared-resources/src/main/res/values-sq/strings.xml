@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name" tools:ignore="MissingTranslation">Moti juaj vendor</string>
+    <string name="app_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="enter_city_hint" tools:ignore="MissingTranslation">Jepni qytet</string>
     <string name="label_current_city" tools:ignore="MissingTranslation">Qyteti i tanishëm</string>
     <string name="label_choose_city" tools:ignore="MissingTranslation">Zgjidhni qytetin</string>
@@ -30,7 +30,7 @@
 \nErë: %4$s %5$s 
 \nAgim: %6$s 
 \nPerëndim: %7$s</string>
-    <string name="notification_channel_name" tools:ignore="MissingTranslation">Moti juaj vendor</string>
+    <string name="notification_channel_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="notification_channel_description" tools:ignore="MissingTranslation">Njoftime tuajat për motin vendor</string>
     <string name="graph_temperature_day_label" tools:ignore="MissingTranslation">Temperaturë</string>
     <string name="graph_wind_label" tools:ignore="MissingTranslation">Erë</string>
@@ -599,7 +599,7 @@
     <string name="preference_widget_text_color_summary" tools:ignore="MissingTranslation">Prekeni, që t’i ndryshoni ngjyrën</string>
     <string name="preference_widget_background_color" tools:ignore="MissingTranslation">Ngjyrë dhe patejdukshmëri ngjyre sfondi të tejdukshëm</string>
     <string name="preference_widget_background_color_summary" tools:ignore="MissingTranslation">Prekeni, që t’i ndryshoni ngjyrën</string>
-    <string name="help_page_6_wearos_general" tools:ignore="MissingTranslation">Aplikacioni shfaq motin tani dhe parashikimin për pak ditët e ardhshme. Që të funksionojë njëkohësimi, të dy aplikacionet duhen shkarkuar nga i njëjti burim - Google Play (https://play.google.com/store/apps/details?id=org.thosp.yourlocalweather), ose Github (https://github.com/thuryn/your-local-weather/releases).</string>
+    <string name="help_page_6_wearos_general" tools:ignore="MissingTranslation">Aplikacioni shfaq motin tani dhe parashikimin për pak ditët e ardhshme. Që të funksionojë njëkohësimi, të dy aplikacionet duhen shkarkuar nga i njëjti burim - Google Play (https://play.google.com/store/apps/details?id=aneiros.vweather), ose Github (https://github.com/thuryn/your-local-weather/releases).</string>
     <string name="help_page_6_wearos_main" tools:ignore="MissingTranslation">Aplikacioni shfaq motin tani dhe parashikimin për pak ditët e ardhshme. Pasi aplikacioni në telefonin celular përditëson motin, ai dërgon përditësimin edhe te sahati.</string>
     <string name="help_page_6_wearos_tile" tools:ignore="MissingTranslation">Aplikacioni ka gjithashtu një kuadrat që shfaq motin atë çast dhe, ose parashikimin për atë ditë dhe të nesërmen, ose parashikimin për nesër dhe pasnesër, nëse bëhet fjalë për pas 8 p.m.</string>
     <string name="activity_main_wearos_more_info" tools:ignore="MissingTranslation">Më tepër informacion</string>
@@ -662,7 +662,7 @@
     <string name="search_location_query" tools:ignore="MissingTranslation">Kërko</string>
     <string name="search_location_select_title" tools:ignore="MissingTranslation">Përzgjidhni vendndodhje</string>
     <string name="preference_update_on_resume" tools:ignore="MissingTranslation">Përditëso motin, kur hapet aplikacioni</string>
-    <string name="startup_welcome_title" tools:ignore="MissingTranslation">Mirë se vini te Moti Juaj Vendor</string>
+    <string name="startup_welcome_title" tools:ignore="MissingTranslation">Mirë se vini te vWeather</string>
     <string name="startup_welcome_subtitle" tools:ignore="MissingTranslation">Që të jepen parashikime dhe widget-e të përpiktë moti, ju lutemi, plotësoni ujdisjen fillestare.</string>
     <string name="startup_btn_location" tools:ignore="MissingTranslation">Akordoni Leje Vendore</string>
     <string name="startup_btn_notifications" tools:ignore="MissingTranslation">Lejo Njoftime</string>

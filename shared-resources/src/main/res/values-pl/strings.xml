@@ -91,7 +91,7 @@
     <string name="pref_language_default">Domyślne ustawienie systemu</string>
     <string name="pref_title_language">Język</string>
     <string name="preference_title_category_display">Widok</string>
-    <string name="app_name" tools:ignore="MissingTranslation">Twoja pogoda</string>
+    <string name="app_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="alertDialog_location_permission_title" tools:ignore="MissingTranslation">Ustawienia lokalizacji i uprawnień</string>
     <string name="alertDialog_location_permission_message_location_gps_permission" tools:ignore="MissingTranslation">Brak uprawnień do ustalenia lokalizacji z wykorzystaniem GPS.</string>
     <string name="alertDialog_location_permission_message_location_network_permission" tools:ignore="MissingTranslation">Aplikacja wymaga uprawnień w celu ustalenia lokalizacji przy użyciu sieci Wi-Fi oraz GSM.</string>
@@ -374,7 +374,7 @@
 \nWiatr: %4$s %5$s
 \nWschód słońca: %6$s
 \nZachód słońca: %7$s</string>
-    <string name="notification_channel_name" tools:ignore="MissingTranslation">Lokalna prognoza pogody</string>
+    <string name="notification_channel_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="notification_channel_description" tools:ignore="MissingTranslation">Powiadomienia o pogodzie</string>
     <string name="graph_temperature_day_label" tools:ignore="MissingTranslation">Temperatura</string>
     <string name="graph_wind_label" tools:ignore="MissingTranslation">Wiatr</string>

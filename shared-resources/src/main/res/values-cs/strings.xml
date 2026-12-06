@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name" tools:ignore="MissingTranslation">Vaše místní počasí</string>
+    <string name="app_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="enter_city_hint">Zadejte město</string>
     <string name="label_current_city">Aktuální město</string>
     <string name="label_choose_city">Vyberte město</string>
@@ -424,7 +424,7 @@
     <string name="share_weather_title" tools:ignore="MissingTranslation">Sdílet počasí</string>
     <string name="share_weather_app_not_found" tools:ignore="MissingTranslation">Aplikace pro komunikaci nebyla nalezena</string>
     <string name="share_weather_descritpion" tools:ignore="MissingTranslation">Město: %1$s\nTeplota: %2$s\nPopis: %3$s\nVítr: %4$s %5$s\nVýchod slunce: %6$s\nZápad slunce: %7$s</string>
-    <string name="notification_channel_name" tools:ignore="MissingTranslation">Vaše místní počasí</string>
+    <string name="notification_channel_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="notification_channel_description" tools:ignore="MissingTranslation">Upozornění aplikace Vaše místní počasí</string>
     <string name="graph_temperature_day_label" tools:ignore="MissingTranslation">Teplota</string>
     <string name="graph_wind_label" tools:ignore="MissingTranslation">Vítr</string>
@@ -664,7 +664,7 @@
     <string name="search_location_query" tools:ignore="MissingTranslation">Hledat</string>
     <string name="search_location_select_title" tools:ignore="MissingTranslation">Vyberte lokalitu</string>
     <string name="preference_update_on_resume" tools:ignore="MissingTranslation">Aktualizovat počasí při otevření aplikace</string>
-    <string name="startup_welcome_title" tools:ignore="MissingTranslation">Vítejte v Your Local Weather</string>
+    <string name="startup_welcome_title" tools:ignore="MissingTranslation">Vítejte ve vWeather</string>
     <string name="startup_welcome_subtitle" tools:ignore="MissingTranslation">Pro poskytování přesných předpovědí a widgetů prosím dokončete prvotní nastavení.</string>
     <string name="startup_btn_location" tools:ignore="MissingTranslation">Povolit přístup k poloze</string>
     <string name="startup_btn_notifications" tools:ignore="MissingTranslation">Povolit notifikace</string>

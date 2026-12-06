@@ -111,7 +111,7 @@
     <string name="theme_transparent">Transparente</string>
     <string name="pref_title_theme">Tema</string>
     <string name="permission_location_need">Tiene que conceder permiso de localización</string>
-    <string name="app_name" tools:ignore="MissingTranslation">Su meteorología local</string>
+    <string name="app_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="alertDialog_battery_optimization_title" tools:ignore="MissingTranslation">Optimización de la batería</string>
     <string name="alertDialog_battery_optimization_message" tools:ignore="MissingTranslation">La aplicación va a pedir que la optimización de la batería esté apagada para que pueda actualizar la ubicación, la meteoroligía, o el seguimiento de ubicación por acelerómetro en segundo plano.</string>
     <string name="alertDialog_battery_optimization_proceed" tools:ignore="MissingTranslation">Continuar</string>
@@ -151,7 +151,7 @@
     <string name="initial_guide_title_9" tools:ignore="MissingTranslation">Felicidades</string>
     <string name="subscription_expired" tools:ignore="MissingTranslation">El acceso expiró. Por favor, actualizar la aplicación.</string>
     <string name="share_weather_app_not_found" tools:ignore="MissingTranslation">La aplicación de comunicación no se encuentra</string>
-    <string name="notification_channel_name" tools:ignore="MissingTranslation">Tu meteorología local</string>
+    <string name="notification_channel_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="notification_channel_description" tools:ignore="MissingTranslation">Notificaciones sobre tu meteorología local</string>
     <string name="graph_temperature_day_label" tools:ignore="MissingTranslation">Temperatura</string>
     <string name="graph_wind_label" tools:ignore="MissingTranslation">Viento</string>

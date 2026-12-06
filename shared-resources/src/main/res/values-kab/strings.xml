@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="alertDialog_location_permission_message_location_phone_permission" tools:ignore="MissingTranslation">L\'application nécessite de lire des informations du téléphone pour mettre à jour la localisation par réseaux Wi-Fi et GSM. Cela permet de recevoir des informations sur les stations de base GSM auxquelles le téléphone est connecté. ...Asnas yeḥwaǧ taɣuri n isallen n tilifun i uleqqem n usideg s ttawil n uẓeṭṭa Wi-Fi akked GSM. Ayagi ad yeǧǧ isallen ad d-awḍen ɣer tɣerɣert GSM ɣur ueqqen tilifun.</string>
-    <string name="app_name" tools:ignore="MissingTranslation">Liḥala n tegnawt n temnaṭ</string>
+    <string name="app_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="alertDialog_battery_optimization_cancel" tools:ignore="MissingTranslation">Sefsex</string>
     <string name="alertDialog_battery_optimization_proceed" tools:ignore="MissingTranslation">Kemmel</string>
     <string name="alertDialog_battery_optimization_message" tools:ignore="MissingTranslation">Asnas ad ak-d-yessuter ad tsenseḍ aṣeggem n tbatrit akken ad tgeḍ ileqman n wadig, tagnawt, neɣ ad kemmleḍ ad tefreḍ agid s uksilirumitr.</string>
@@ -52,7 +52,7 @@
     <string name="graph_wind_label" tools:ignore="MissingTranslation">Aḍu</string>
     <string name="graph_temperature_day_label" tools:ignore="MissingTranslation">Taseddart n lḥamu</string>
     <string name="notification_channel_description" tools:ignore="MissingTranslation">Talɣutin n lḥal n tegnawt di temnaṭ-inek</string>
-    <string name="notification_channel_name" tools:ignore="MissingTranslation">Lḥal n tegnawt di temnaṭ-inek</string>
+    <string name="notification_channel_name" tools:ignore="MissingTranslation">vWeather</string>
     <string name="graph_snow_label" tools:ignore="MissingTranslation">Adeffel</string>
     <string name="graph_rain_label" tools:ignore="MissingTranslation">Ageffur</string>
     <string name="initial_guide_close" tools:ignore="MissingTranslation">Mdel</string>
