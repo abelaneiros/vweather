@@ -341,7 +341,7 @@ public class LocationsDbHelper extends SQLiteOpenHelper {
     }
 
     public static boolean isLocationValid(Location loc) {
-        if (loc == null || !loc.isEnabled()) {
+        if (loc == null || (loc.getOrderId() == 0 && !loc.isEnabled())) {
             return false;
         }
         if (!loc.isAddressFound() && (loc.getLatitude() == 0.0 && loc.getLongitude() == 0.0)) {

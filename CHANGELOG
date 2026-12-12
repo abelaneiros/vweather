@@ -3,6 +3,7 @@ New widget: Weather Refresh (2x2) — last update time, weather icon (tap to ope
 Removed the obsolete (RemoteViews) widgets and the "Show settings on widget" preference that only applied to them.
 Widget header refresh buttons now fetch new weather data (previously they only redrew the widget).
 Widget headers (Dark/Light themes) and widget previews use the vWeather green (#3D7F57) instead of teal.
+Widgets without a configured location now fall back to the first fixed location when Auto GPS is disabled (previously they showed no data).
 
 8.0.0
 Forked as vWeather (aneiros.vweather), an Open Source project based on Your Local Weather (GPLv3).
