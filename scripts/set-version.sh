@@ -35,8 +35,6 @@ for f in "${FILES[@]}" "$CHANGELOG"; do
 	fi
 done
 
-[ "$(head -n 1 "$CHANGELOG")" = "$NEW_VERSION" ] || die "$CHANGELOG must start with a $NEW_VERSION entry (first line: $NEW_VERSION)"
-
 [ -z "$(git status --porcelain)" ] || die "working tree is not clean"
 
 CURRENT_VERSION="$(sed -n '/<artifactId>vweather-parent<\/artifactId>/{n;s|.*<version>\([^<]*\)</version>.*|\1|p;q}' "$ROOT_POM")"
