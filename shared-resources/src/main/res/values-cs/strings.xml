@@ -228,22 +228,13 @@
     <string name="widget_setting_forecast_hours_style">Zobrazit předpověď po hodinách</string>
     <!-- Widgets strings -->
     <string name="widget_ext_loc_forecast_graph_name">Předpověď počasí a graf</string>
-    <string name="widget_ext_loc_forecast_graph_obsolete_name">Předpověď počasí a graf (Zastaralý)</string>
     <string name="widget_ext_loc_forecast_name">Předpověď počasí a poloha</string>
-    <string name="widget_ext_loc_forecast_obsolete_name">Předpověď počasí a poloha (Zastaralý)</string>
     <string name="widget_ext_loc_graph_name">Graf počasí a poloha</string>
-    <string name="widget_ext_loc_graph_obsolete_name">Graf počasí a poloha (Zastaralý)</string>
     <string name="widget_ext_loc_name">Aktuální počasí a poloha</string>
-    <string name="widget_ext_loc_obsolete_name">Aktuální počasí a poloha (Zastaralý)</string>
     <string name="widget_weather_forecast_name">Předpověď počasí (1x3)</string>
-    <string name="widget_weather_forecast_obsolete_name">Předpověď počasí (1x3 - Zastaralý)</string>
     <string name="widget_weather_graph_name">Graf počasí (1x3)</string>
-    <string name="widget_weather_graph_obsolete_name">Graf počasí (1x3 - Zastaralý)</string>
     <string name="widget_less_name">Počasí kompaktní (3x1)</string>
-    <string name="widget_less_obsolete_name">Počasí kompaktní (3x1 - Zastaralý)</string>
     <string name="widget_more_name">Detaily aktuálního počasí (3x3)</string>
-    <string name="widget_more_obsolete_name">Detaily aktuálního počasí (3x3 - Zastaralý)</string>
-    <string name="widget_obsolete_notice">Tento widget je zastaralý. Nahraďte jej prosím novým Glance widgetem.</string>
     <string name="widget_weather_icon_description">Aktuální ikona počasí</string>
     <string name="widget_refresh_button">Tlačítko obnovení ve widgetu</string>
     <!-- Donation Bitcoin dialog -->
@@ -531,7 +522,6 @@
     <string name="widget_setting_forecast_day_name_style" tools:ignore="MissingTranslation">Zobrazit den zkratkou</string>
     <string name="widget_setting_forecast_days" tools:ignore="MissingTranslation">Počet dní předpovědi</string>
     <string name="preference_widget_show_controls" tools:ignore="MissingTranslation">Zobrazit nastavení na widgetech</string>
-    <string name="preference_widget_show_controls_summary" tools:ignore="MissingTranslation">(jen pro zastaralé widgety)</string>
     <string name="widget_graph_settings_button" tools:ignore="MissingTranslation">Tlačítko nastavení grafu na widgetech</string>
     <string name="widget_details_setting_button" tools:ignore="MissingTranslation">Tlačítko nastavení detailu počasí na widgetech</string>
     <string name="widget_setting_location_label" tools:ignore="MissingTranslation">Nastavení polohy</string>

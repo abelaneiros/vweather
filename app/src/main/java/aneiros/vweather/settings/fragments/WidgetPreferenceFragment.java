@@ -76,9 +76,6 @@ public class WidgetPreferenceFragment extends PreferenceFragmentCompat implement
                 GraphUtils.invalidateGraph();
                 aneiros.vweather.utils.WidgetUtils.updateWidgets(context);
                 break;
-            case Constants.KEY_PREF_WIDGET_SHOW_CONTROLS:
-                aneiros.vweather.utils.WidgetUtils.updateWidgets(context);
-                break;
             case Constants.KEY_PREF_WIDGET_GRAPH_PAST_DAYS:
                 GraphUtils.invalidateGraph();
                 aneiros.vweather.utils.WidgetUtils.updateWidgets(context);

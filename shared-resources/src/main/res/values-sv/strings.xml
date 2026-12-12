@@ -364,7 +364,6 @@
     <string name="preference_widget_background_color" tools:ignore="MissingTranslation">Färg och opacitet för genomskinlig bakgrund</string>
     <string name="preference_widget_background_color_summary" tools:ignore="MissingTranslation">Tryck för att ändra färg</string>
     <string name="preference_widget_show_controls" tools:ignore="MissingTranslation">Visa inställningar på widgeten</string>
-    <string name="preference_widget_show_controls_summary" tools:ignore="MissingTranslation">(endast äldre widgetar)</string>
     <string name="theme_glass" tools:ignore="MissingTranslation">Glasutseende (frostade paneler)</string>
     <string name="pref_language_es" tools:ignore="MissingTranslation">Español (spanska)</string>
     <string name="pref_language_pt" tools:ignore="MissingTranslation">Português (portugisiska)</string>
@@ -505,22 +504,13 @@
     <string name="location_weather_update_status_location_from_network_wifis" tools:ignore="MissingTranslation">w</string>
     <string name="location_weather_update_status_location_from_last_location" tools:ignore="MissingTranslation">l</string>
     <string name="widget_ext_loc_forecast_graph_name" tools:ignore="MissingTranslation">Väderprognos och graf</string>
-    <string name="widget_ext_loc_forecast_graph_obsolete_name" tools:ignore="MissingTranslation">Väderprognos och graf (föråldrad)</string>
     <string name="widget_ext_loc_forecast_name" tools:ignore="MissingTranslation">Väderprognos och plats</string>
-    <string name="widget_ext_loc_forecast_obsolete_name" tools:ignore="MissingTranslation">Väderprognos och plats (föråldrad)</string>
     <string name="widget_ext_loc_graph_name" tools:ignore="MissingTranslation">Vädergraf och plats</string>
-    <string name="widget_ext_loc_graph_obsolete_name" tools:ignore="MissingTranslation">Vädergraf och plats (föråldrad)</string>
     <string name="widget_ext_loc_name" tools:ignore="MissingTranslation">Aktuellt väder och plats</string>
-    <string name="widget_ext_loc_obsolete_name" tools:ignore="MissingTranslation">Aktuellt väder och plats (föråldrad)</string>
     <string name="widget_weather_forecast_name" tools:ignore="MissingTranslation">Väderprognos (1x3)</string>
-    <string name="widget_weather_forecast_obsolete_name" tools:ignore="MissingTranslation">Väderprognos (1x3 – föråldrad)</string>
     <string name="widget_weather_graph_name" tools:ignore="MissingTranslation">Vädergraf (1x3)</string>
-    <string name="widget_weather_graph_obsolete_name" tools:ignore="MissingTranslation">Vädergraf (1x3 – föråldrad)</string>
     <string name="widget_less_name" tools:ignore="MissingTranslation">Kompakt väder (3x1)</string>
-    <string name="widget_less_obsolete_name" tools:ignore="MissingTranslation">Kompakt väder (3x1 – föråldrad)</string>
     <string name="widget_more_name" tools:ignore="MissingTranslation">Detaljerat aktuellt väder (3x3)</string>
-    <string name="widget_more_obsolete_name" tools:ignore="MissingTranslation">Detaljerat aktuellt väder (3x3 – föråldrad)</string>
-    <string name="widget_obsolete_notice" tools:ignore="MissingTranslation">Den här widgeten är föråldrad. Ersätt den med den nya Glance-widgeten.</string>
     <string name="widget_weather_icon_description" tools:ignore="MissingTranslation">Ikon för aktuellt väder</string>
     <string name="widget_refresh_button" tools:ignore="MissingTranslation">Knapp för att uppdatera widgeten</string>
     <string name="widget_graph_settings_button" tools:ignore="MissingTranslation">Knapp för widgetens grafinställningar</string>

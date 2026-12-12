@@ -1,3 +1,9 @@
+8.1.0
+New widget: Weather Refresh (2x2) — last update time, weather icon (tap to open the app), temperature (tap to refresh).
+Removed the obsolete (RemoteViews) widgets and the "Show settings on widget" preference that only applied to them.
+Widget header refresh buttons now fetch new weather data (previously they only redrew the widget).
+Widget headers (Dark/Light themes) and widget previews use the vWeather green (#3D7F57) instead of teal.
+
 8.0.0
 Forked as vWeather (aneiros.vweather), an Open Source project based on Your Local Weather (GPLv3).
 New launcher icon color (#3D7F57).

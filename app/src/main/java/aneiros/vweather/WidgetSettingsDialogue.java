@@ -34,13 +34,6 @@ import aneiros.vweather.utils.Constants;
 import aneiros.vweather.utils.GraphUtils;
 import aneiros.vweather.utils.Utils;
 import aneiros.vweather.utils.WidgetUtils;
-import aneiros.vweather.widget.ExtLocationWidgetProvider;
-import aneiros.vweather.widget.ExtLocationWithForecastGraphWidgetProvider;
-import aneiros.vweather.widget.ExtLocationWithForecastWidgetProvider;
-import aneiros.vweather.widget.ExtLocationWithGraphWidgetProvider;
-import aneiros.vweather.widget.MoreWidgetProvider;
-import aneiros.vweather.widget.WeatherForecastWidgetProvider;
-import aneiros.vweather.widget.WeatherGraphWidgetProvider;
 import aneiros.vweather.widget.WidgetActions;
 import aneiros.vweather.widget.glance.ExtLocationWithForecastGraphGlanceWidgetReceiver;
 
@@ -59,6 +52,8 @@ public class WidgetSettingsDialogue extends AppCompatActivity {
 
     private static final int NUMBER_OF_WEATHER_DETAIL_OPTIONS = 7;
     private static final int DEFAULT_NUMBER_OF_AVAILABLE_DETAIL_OPTIONS_IN_WIDGET = 4;
+    private static final int EXT_LOCATION_WITH_FORECAST_GRAPH_MAX_CURRENT_WEATHER_DETAILS = 2;
+    private static final String EXT_LOCATION_WITH_FORECAST_GRAPH_DEFAULT_CURRENT_WEATHER_DETAILS = "0,1";
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -200,53 +195,8 @@ public class WidgetSettingsDialogue extends AppCompatActivity {
         for (int currentWidgetId: widgetIds) {
             if (currentWidgetId == widgetId) {
                 return new WidgetDefaultDetailsResult(
-                        ExtLocationWithForecastGraphWidgetProvider.getNumberOfCurrentWeatherDetails(),
-                        ExtLocationWithForecastGraphWidgetProvider.getDefaultCurrentWeatherDetails());
-            }
-        }
-        widgetComponent = new ComponentName(this, ExtLocationWithForecastGraphWidgetProvider.class);
-        widgetIds = appWidgetManager.getAppWidgetIds(widgetComponent);
-        for (int currentWidgetId: widgetIds) {
-            if (currentWidgetId == widgetId) {
-                return new WidgetDefaultDetailsResult(
-                        ExtLocationWithForecastGraphWidgetProvider.getNumberOfCurrentWeatherDetails(),
-                        ExtLocationWithForecastGraphWidgetProvider.getDefaultCurrentWeatherDetails());
-            }
-        }
-        widgetComponent = new ComponentName(this, ExtLocationWidgetProvider.class);
-        widgetIds = appWidgetManager.getAppWidgetIds(widgetComponent);
-        for (int currentWidgetId: widgetIds) {
-            if (currentWidgetId == widgetId) {
-                return new WidgetDefaultDetailsResult(
-                        ExtLocationWidgetProvider.getNumberOfCurrentWeatherDetails(),
-                        ExtLocationWidgetProvider.getDefaultCurrentWeatherDetails());
-            }
-        }
-        widgetComponent = new ComponentName(this, ExtLocationWithForecastWidgetProvider.class);
-        widgetIds = appWidgetManager.getAppWidgetIds(widgetComponent);
-        for (int currentWidgetId: widgetIds) {
-            if (currentWidgetId == widgetId) {
-                return new WidgetDefaultDetailsResult(
-                        ExtLocationWithForecastWidgetProvider.getNumberOfCurrentWeatherDetails(),
-                        ExtLocationWithForecastWidgetProvider.getDefaultCurrentWeatherDetails());
-            }
-        }
-        widgetComponent = new ComponentName(this, ExtLocationWithGraphWidgetProvider.class);
-        widgetIds = appWidgetManager.getAppWidgetIds(widgetComponent);
-        for (int currentWidgetId: widgetIds) {
-            if (currentWidgetId == widgetId) {
-                return new WidgetDefaultDetailsResult(
-                        ExtLocationWithGraphWidgetProvider.getNumberOfCurrentWeatherDetails(),
-                        ExtLocationWithGraphWidgetProvider.getDefaultCurrentWeatherDetails());
-            }
-        }
-        widgetComponent = new ComponentName(this, MoreWidgetProvider.class);
-        widgetIds = appWidgetManager.getAppWidgetIds(widgetComponent);
-        for (int currentWidgetId: widgetIds) {
-            if (currentWidgetId == widgetId) {
-                return new WidgetDefaultDetailsResult(
-                        MoreWidgetProvider.getNumberOfCurrentWeatherDetails(),
-                        MoreWidgetProvider.getDefaultCurrentWeatherDetails());
+                        EXT_LOCATION_WITH_FORECAST_GRAPH_MAX_CURRENT_WEATHER_DETAILS,
+                        EXT_LOCATION_WITH_FORECAST_GRAPH_DEFAULT_CURRENT_WEATHER_DETAILS);
             }
         }
         return new WidgetDefaultDetailsResult(
@@ -464,50 +414,12 @@ public class WidgetSettingsDialogue extends AppCompatActivity {
         }
         dialogBinding.widgetSettingLocationLocations.setOnItemSelectedListener(locationListener);
 
-        boolean hasLocationToHide = false;
-        AppWidgetManager widgetManager = AppWidgetManager.getInstance(this);
-        ComponentName widgetGraphComponent = new ComponentName(this, WeatherGraphWidgetProvider.class);
-        int[] graphWidgets = widgetManager.getAppWidgetIds(widgetGraphComponent);
-        for (int widgetIdToSearch: graphWidgets) {
-            if (widgetIdToSearch == widgetId) {
-                hasLocationToHide = true;
-                break;
-            }
-        }
-        if (!hasLocationToHide) {
-            ComponentName widgetForecastComponent = new ComponentName(this, WeatherForecastWidgetProvider.class);
-            int[] forecastWidgets = widgetManager.getAppWidgetIds(widgetForecastComponent);
-            for (int widgetIdToSearch: forecastWidgets) {
-                if (widgetIdToSearch == widgetId) {
-                    hasLocationToHide = true;
-                    break;
-                }
-            }
-        }
-
-        final boolean saveLocationSetting = hasLocationToHide;
-        Boolean showLocation = widgetSettingsDbHelper.getParamBoolean(widgetId, "showLocation");
-        if (showLocation == null) {
-            showLocation = false;
-        }
-        final GraphValuesSwitchListener showLocationSwitchListener = new GraphValuesSwitchListener(showLocation);
-        if (hasLocationToHide) {
-            dialogBinding.widgetSettingShowLocation.setVisibility(View.VISIBLE);
-            dialogBinding.widgetSettingShowLocation.setChecked(showLocation);
-            dialogBinding.widgetSettingShowLocation.setOnCheckedChangeListener(showLocationSwitchListener);
-        } else {
-            dialogBinding.widgetSettingShowLocation.setVisibility(View.GONE);
-        }
-
         AlertDialog.Builder builder = new AlertDialog.Builder(this)
                 .setView(dialogBinding.getRoot())
                 .setPositiveButton(R.string.ok, (dialog, id) -> {
                     Location location = locationsDbHelper.getLocationByOrderId(locationListener.getLocationOrderId());
                     if (location != null) {
                         widgetSettingsDbHelper.saveParamLong(widgetId, "locationId", location.getId());
-                    }
-                    if (saveLocationSetting) {
-                        widgetSettingsDbHelper.saveParamBoolean(widgetId, "showLocation", showLocationSwitchListener.isChecked());
                     }
                     GraphUtils.invalidateGraph();
                     WidgetUtils.updateWidgets(getBaseContext());

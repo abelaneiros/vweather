@@ -301,8 +301,8 @@ class ExtLocationWithForecastGraphGlanceWidget : GlanceAppWidget() {
         val cityName = if (currentLocation != null) Utils.getCityAndCountry(context, currentLocation) else context.getString(R.string.location_not_found)
         val lastUpdate = if (currentLocation != null) Utils.getLastUpdateTime(context, weatherRecord, weatherForecastRecord, timeStyle, currentLocation) else ""
 
-        val refreshBroadcastIntent = Intent(Constants.ACTION_FORCED_APPWIDGET_UPDATE).apply {
-            setPackage(context.packageName)
+        val refreshBroadcastIntent = Intent(context, GlanceRefreshReceiver::class.java).apply {
+            action = Constants.ACTION_FORCED_APPWIDGET_UPDATE
             putExtra("widgetId", appWidgetId)
         }
 

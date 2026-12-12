@@ -210,23 +210,27 @@
                 android:resource="@xml/widget_provider_less_glance"/>
         </receiver>
 
-        <receiver android:name=".widget.LessWidgetProvider"
-            android:label="@string/widget_less_obsolete_name"
+        <receiver android:name=".widget.glance.GlanceRefreshReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="aneiros.vweather.action.FORCED_APPWIDGET_UPDATE"/>
+            </intent-filter>
+        </receiver>
+
+        <receiver android:name=".widget.glance.RefreshGlanceWidgetReceiver"
+            android:label="@string/widget_refresh_name"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
                 <action android:name="android.intent.action.LOCALE_CHANGED"/>
                 <action android:name="aneiros.vweather.action.FORCED_APPWIDGET_UPDATE"/>
                 <action android:name="aneiros.vweather.action.APPWIDGET_THEME_CHANGED"/>
-                <action android:name="aneiros.vweather.action.APPWIDGET_UPDATE_PERIOD_CHANGED"/>
-                <action android:name="aneiros.vweather.action.ACTION_APPWIDGET_CHANGE_LOCATION"/>
                 <action android:name="aneiros.vweather.action.ACTION_APPWIDGET_CHANGE_SETTINGS"/>
-                <action android:name="aneiros.vweather.action.ACTION_APPWIDGET_START_ACTIVITY"/>
+                <action android:name="aneiros.vweather.action.ACTION_APPWIDGET_CHANGE_LOCATION"/>
             </intent-filter>
-
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_provider_less"/>
+                android:resource="@xml/widget_provider_refresh_glance"/>
         </receiver>
 
         <receiver android:name=".widget.glance.MoreGlanceWidgetReceiver"
@@ -245,25 +249,6 @@
                 android:resource="@xml/widget_provider_more_glance"/>
         </receiver>
 
-        <receiver android:name=".widget.MoreWidgetProvider"
-            android:label="@string/widget_more_obsolete_name"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="android.intent.action.LOCALE_CHANGED"/>
-                <action android:name="aneiros.vweather.action.FORCED_APPWIDGET_UPDATE"/>
-                <action android:name="aneiros.vweather.action.APPWIDGET_THEME_CHANGED"/>
-                <action android:name="aneiros.vweather.action.APPWIDGET_UPDATE_PERIOD_CHANGED"/>
-                <action android:name="aneiros.vweather.action.ACTION_APPWIDGET_CHANGE_LOCATION"/>
-                <action android:name="aneiros.vweather.action.ACTION_APPWIDGET_CHANGE_SETTINGS"/>
-                <action android:name="aneiros.vweather.action.ACTION_APPWIDGET_START_ACTIVITY"/>
-            </intent-filter>
-
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/widget_provider_more"/>
-        </receiver>
-
         <receiver android:name=".widget.glance.ExtLocationGlanceWidgetReceiver"
             android:label="@string/widget_ext_loc_name"
             android:exported="true">
@@ -278,25 +263,6 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_provider_ext_loc_glance"/>
-        </receiver>
-
-        <receiver android:name=".widget.ExtLocationWidgetProvider"
-            android:label="@string/widget_ext_loc_obsolete_name"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="android.intent.action.LOCALE_CHANGED"/>
-                <action android:name="aneiros.vweather.action.FORCED_APPWIDGET_UPDATE"/>
-                <action android:name="aneiros.vweather.action.APPWIDGET_THEME_CHANGED"/>
-                <action android:name="aneiros.vweather.action.APPWIDGET_UPDATE_PERIOD_CHANGED"/>
-                <action android:name="aneiros.vweather.action.ACTION_APPWIDGET_CHANGE_LOCATION"/>
-                <action android:name="aneiros.vweather.action.ACTION_APPWIDGET_CHANGE_SETTINGS"/>
-                <action android:name="aneiros.vweather.action.ACTION_APPWIDGET_START_ACTIVITY"/>
-            </intent-filter>
-
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/widget_provider_ext_loc"/>
         </receiver>
 
         <receiver android:name=".widget.glance.ExtLocationWithForecastGlanceWidgetReceiver"
@@ -315,25 +281,6 @@
                 android:resource="@xml/widget_provider_ext_loc_forecast_glance"/>
         </receiver>
 
-        <receiver android:name=".widget.ExtLocationWithForecastWidgetProvider"
-            android:label="@string/widget_ext_loc_forecast_obsolete_name"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="android.intent.action.LOCALE_CHANGED"/>
-                <action android:name="aneiros.vweather.action.FORCED_APPWIDGET_UPDATE"/>
-                <action android:name="aneiros.vweather.action.APPWIDGET_THEME_CHANGED"/>
-                <action android:name="aneiros.vweather.action.APPWIDGET_UPDATE_PERIOD_CHANGED"/>
-                <action android:name="aneiros.vweather.action.ACTION_APPWIDGET_CHANGE_LOCATION"/>
-                <action android:name="aneiros.vweather.action.ACTION_APPWIDGET_CHANGE_SETTINGS"/>
-                <action android:name="aneiros.vweather.action.ACTION_APPWIDGET_START_ACTIVITY"/>
-            </intent-filter>
-
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/widget_provider_ext_loc_forecast"/>
-        </receiver>
-
         <receiver android:name=".widget.glance.WeatherForecastGlanceWidgetReceiver"
             android:label="@string/widget_weather_forecast_name"
             android:exported="true">
@@ -348,25 +295,6 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_provider_weather_forecast_glance"/>
-        </receiver>
-
-        <receiver android:name=".widget.WeatherForecastWidgetProvider"
-            android:label="@string/widget_weather_forecast_obsolete_name"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="android.intent.action.LOCALE_CHANGED"/>
-                <action android:name="aneiros.vweather.action.FORCED_APPWIDGET_UPDATE"/>
-                <action android:name="aneiros.vweather.action.APPWIDGET_THEME_CHANGED"/>
-                <action android:name="aneiros.vweather.action.APPWIDGET_UPDATE_PERIOD_CHANGED"/>
-                <action android:name="aneiros.vweather.action.ACTION_APPWIDGET_CHANGE_LOCATION"/>
-                <action android:name="aneiros.vweather.action.ACTION_APPWIDGET_CHANGE_SETTINGS"/>
-                <action android:name="aneiros.vweather.action.ACTION_APPWIDGET_START_ACTIVITY"/>
-            </intent-filter>
-
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/widget_provider_weather_forecast"/>
         </receiver>
 
         <receiver android:name=".widget.glance.ExtLocationWithGraphGlanceWidgetReceiver"
@@ -386,26 +314,6 @@
                 android:resource="@xml/widget_provider_ext_loc_graph_glance"/>
         </receiver>
 
-        <receiver android:name=".widget.ExtLocationWithGraphWidgetProvider"
-            android:label="@string/widget_ext_loc_graph_obsolete_name"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="android.intent.action.LOCALE_CHANGED"/>
-                <action android:name="aneiros.vweather.action.FORCED_APPWIDGET_UPDATE"/>
-                <action android:name="aneiros.vweather.action.APPWIDGET_THEME_CHANGED"/>
-                <action android:name="aneiros.vweather.action.ACTION_APPWIDGET_CHANGE_GRAPH_SCALE"/>
-                <action android:name="aneiros.vweather.action.APPWIDGET_UPDATE_PERIOD_CHANGED"/>
-                <action android:name="aneiros.vweather.action.ACTION_APPWIDGET_CHANGE_LOCATION"/>
-                <action android:name="aneiros.vweather.action.ACTION_APPWIDGET_CHANGE_SETTINGS"/>
-                <action android:name="aneiros.vweather.action.ACTION_APPWIDGET_START_ACTIVITY"/>
-            </intent-filter>
-
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/widget_provider_ext_loc_graph"/>
-        </receiver>
-
         <receiver android:name=".widget.glance.WeatherGraphGlanceWidgetReceiver"
             android:label="@string/widget_weather_graph_name"
             android:exported="true">
@@ -421,26 +329,6 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_provider_weather_graph_glance"/>
-        </receiver>
-
-        <receiver android:name=".widget.WeatherGraphWidgetProvider"
-            android:label="@string/widget_weather_graph_obsolete_name"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="android.intent.action.LOCALE_CHANGED"/>
-                <action android:name="aneiros.vweather.action.FORCED_APPWIDGET_UPDATE"/>
-                <action android:name="aneiros.vweather.action.APPWIDGET_THEME_CHANGED"/>
-                <action android:name="aneiros.vweather.action.ACTION_APPWIDGET_CHANGE_GRAPH_SCALE"/>
-                <action android:name="aneiros.vweather.action.APPWIDGET_UPDATE_PERIOD_CHANGED"/>
-                <action android:name="aneiros.vweather.action.ACTION_APPWIDGET_CHANGE_LOCATION"/>
-                <action android:name="aneiros.vweather.action.ACTION_APPWIDGET_CHANGE_SETTINGS"/>
-                <action android:name="aneiros.vweather.action.ACTION_APPWIDGET_START_ACTIVITY"/>
-            </intent-filter>
-
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/widget_provider_weather_graph"/>
         </receiver>
 
         <receiver android:name=".widget.glance.ExtLocationWithForecastGraphGlanceWidgetReceiver"
@@ -459,25 +347,6 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_provider_ext_loc_forecast_graph_glance"/>
-        </receiver>
-
-        <receiver android:name=".widget.ExtLocationWithForecastGraphWidgetProvider"
-            android:label="@string/widget_ext_loc_forecast_graph_obsolete_name"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="android.intent.action.LOCALE_CHANGED"/>
-                <action android:name="aneiros.vweather.action.FORCED_APPWIDGET_UPDATE"/>
-                <action android:name="aneiros.vweather.action.APPWIDGET_THEME_CHANGED"/>
-                <action android:name="aneiros.vweather.action.APPWIDGET_UPDATE_PERIOD_CHANGED"/>
-                <action android:name="aneiros.vweather.action.ACTION_APPWIDGET_CHANGE_LOCATION"/>
-                <action android:name="aneiros.vweather.action.ACTION_APPWIDGET_CHANGE_SETTINGS"/>
-                <action android:name="aneiros.vweather.action.ACTION_APPWIDGET_START_ACTIVITY"/>
-            </intent-filter>
-
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/widget_provider_ext_loc_forecast_graph"/>
         </receiver>
 
         <receiver android:name=".service.BluetoothEventsReceiver"

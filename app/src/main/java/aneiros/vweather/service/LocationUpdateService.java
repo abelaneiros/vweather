@@ -90,7 +90,9 @@ public class LocationUpdateService extends AbstractCommonService implements Proc
             stopSelfResult(startId);
             return START_NOT_STICKY;
         }
-        forceUpdate = false;
+        if (!"aneiros.vweather.action.START_LOCATION_ON_LOCATION_CHANGED".equals(intent.getAction())) {
+            forceUpdate = false;
+        }
         updateSource = null;
         Notification notification = NotificationUtils.getNotificationForActivity(getBaseContext());
         boolean hasLocationPermission = androidx.core.content.ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED ||
@@ -134,6 +136,7 @@ public class LocationUpdateService extends AbstractCommonService implements Proc
 
     public void onLocationChangedCanceled() {
         updateLocationInProcess = false;
+        forceUpdate = false;
     }
 
     @Override
@@ -228,6 +231,7 @@ public class LocationUpdateService extends AbstractCommonService implements Proc
         appendLog(getBaseContext(), TAG, "send intent to get weather, updateSource ", updateSource);
         updateLocationInProcess = false;
         sendMessageToCurrentWeatherService(currentLocation, updateSource, AppWakeUpManager.SOURCE_CURRENT_WEATHER, forceUpdate, false);
+        forceUpdate = false;
         stopForeground(true);
     }
 

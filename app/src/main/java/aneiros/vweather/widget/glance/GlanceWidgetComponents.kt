@@ -92,8 +92,8 @@ fun GlanceHeaderBar(
     val cityName = if (currentLocation != null) Utils.getCityAndCountry(context, currentLocation) else context.getString(R.string.location_not_found)
     val lastUpdate = if (currentLocation != null) Utils.getLastUpdateTime(context, weatherRecord, weatherForecastRecord, timeStyle, currentLocation) else ""
 
-    val refreshBroadcastIntent = Intent(Constants.ACTION_FORCED_APPWIDGET_UPDATE).apply {
-        setPackage(context.packageName)
+    val refreshBroadcastIntent = Intent(context, GlanceRefreshReceiver::class.java).apply {
+        action = Constants.ACTION_FORCED_APPWIDGET_UPDATE
         putExtra("widgetId", appWidgetId)
     }
 
@@ -436,6 +436,7 @@ fun updateAllGlanceWidgets(context: Context) {
             manager.getGlanceIds(WeatherForecastGlanceWidget::class.java).forEach { WeatherForecastGlanceWidget().update(appContext, it) }
             manager.getGlanceIds(WeatherGraphGlanceWidget::class.java).forEach { WeatherGraphGlanceWidget().update(appContext, it) }
             manager.getGlanceIds(LessGlanceWidget::class.java).forEach { LessGlanceWidget().update(appContext, it) }
+            manager.getGlanceIds(RefreshGlanceWidget::class.java).forEach { RefreshGlanceWidget().update(appContext, it) }
             manager.getGlanceIds(MoreGlanceWidget::class.java).forEach { MoreGlanceWidget().update(appContext, it) }
             manager.getGlanceIds(CompactGlanceWidget::class.java).forEach { CompactGlanceWidget().update(appContext, it) }
             manager.getGlanceIds(TemperatureGlanceWidget::class.java).forEach { TemperatureGlanceWidget().update(appContext, it) }
